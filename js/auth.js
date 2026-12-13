@@ -96,6 +96,11 @@ function loginModalMarkup() {
           </div>
           <button class="auth-close" type="button" id="authClose" aria-label="Close login">×</button>
         </header>
+        <fieldset class="auth-role-field">
+          <legend>Account type</legend>
+          <label><input type="radio" name="role" value="superadmin"> Super Admin</label>
+          <label><input type="radio" name="role" value="store_owner"> Store Owner</label>
+        </fieldset>
         <label>Username
           <input id="authUsername" name="username" type="text" autocomplete="username" required>
         </label>
@@ -105,11 +110,6 @@ function loginModalMarkup() {
             <button type="button" id="authPasswordToggle" aria-label="Show password" aria-pressed="false">Show</button>
           </span>
         </label>
-        <fieldset class="auth-role-field">
-          <legend>Role</legend>
-          <label><input type="radio" name="role" value="superadmin"> Super Admin</label>
-          <label><input type="radio" name="role" value="store_owner"> Store Owner</label>
-        </fieldset>
         <p class="auth-error" id="authError" role="alert" hidden></p>
         <button class="button button-primary auth-submit" type="submit">Login</button>
         <button class="auth-switch" id="showRegistration" type="button">Create Account</button>
