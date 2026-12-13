@@ -166,18 +166,20 @@
 @media (max-width: 520px) {
   .product-form-fields { grid-template-columns: minmax(0, 1fr); }
   .product-form-field--full { grid-column: auto; }
-  .settings-fields { grid-template-columns: minmax(0, 1fr); }
+  .settings-fields { grid-template-columns: minmax(0, 1fr); padding: 20px 16px; }
   .settings-fields .product-form-field--full { grid-column: auto; }
-  .settings-card-heading { padding-right: 15px; padding-left: 15px; }
-  .settings-fields { padding-right: 15px; padding-left: 15px; }
-  .settings-form > .settings-actions { align-items: stretch; padding-right: 15px; padding-left: 15px; }
+  .settings-card-heading { padding-right: 16px; padding-left: 16px; }
+  .settings-form > .settings-actions { align-items: stretch; padding-right: 16px; padding-left: 16px; }
   .settings-form > .settings-actions > button { width: 100%; }
-  .settings-help, .settings-preview { margin-right: 15px; margin-left: 15px; }
-  .settings-toggle-list { padding-right: 15px; padding-left: 15px; }
-  .settings-data-content { padding-right: 15px; padding-left: 15px; }
-  .settings-danger-zone { padding: 15px; }
+  .settings-help, .settings-preview { margin-right: 16px; margin-left: 16px; }
+  .settings-toggle-list { padding-right: 16px; padding-left: 16px; }
+  .settings-data-content { padding-right: 16px; padding-left: 16px; }
+  .settings-danger-zone { padding: 20px 16px; }
   .settings-dialog-content { padding-right: 16px; padding-left: 16px; }
   .settings-dialog-content .settings-actions > button { flex: 1 1 100%; }
+  .subscription-card-body { padding-right: 16px; padding-left: 16px; }
+  .subscription-dates > div { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 4px; }
+  .subscription-dates dd { text-align: left; }
   .order-item-line { grid-template-columns: minmax(0, 1fr) 82px 30px; gap: 6px; padding: 8px; }
   .order-details-controls { grid-template-columns: minmax(0, 1fr); }
   .order-details-topline { align-items: flex-start; flex-direction: column; }

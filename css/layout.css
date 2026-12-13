@@ -91,6 +91,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 .nav-link:hover { color: var(--landing-white); background: rgb(255 255 255 / 6%); }
 .nav-link:active { transform: translateX(2px); }
+.nav-link[href] { color: inherit; text-decoration: none; }
 .nav-link.is-active { color: var(--landing-white); background: rgb(99 91 255 / 22%); }
 .nav-link.is-active::before { position: absolute; top: 10px; bottom: 10px; left: -17px; width: 3px; border-radius: 0 3px 3px 0; background: var(--landing-indigo); content: ""; }
 .nav-link svg { width: 18px; height: 18px; flex: 0 0 18px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
