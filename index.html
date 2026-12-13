@@ -11,6 +11,19 @@
     <script type="module">
       import { initLoginModal } from "./js/auth.js";
       initLoginModal();
+
+      const headings = document.querySelectorAll(".section-heading");
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("has-scroll-reveal");
+        const headingObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          });
+        }, { threshold: 0.15 });
+        headings.forEach((heading) => headingObserver.observe(heading));
+      }
     </script>
   </head>
   <body class="landing-page">
@@ -41,6 +54,23 @@
       </div>
     </header>
 
+    <aside class="announcement-ticker" aria-label="Nova announcements" tabindex="0">
+      <div class="announcement-track">
+        <div class="announcement-group">
+          <span class="announcement-item"><i aria-hidden="true"></i>Everything your store needs, all in one place.</span>
+          <span class="announcement-item"><i aria-hidden="true"></i>Explore the Nova demo store.</span>
+          <span class="announcement-item"><i aria-hidden="true"></i>Manage products, orders, and inventory with clarity.</span>
+          <span class="announcement-item"><i aria-hidden="true"></i>Discover a smarter way to organize your store.</span>
+        </div>
+        <div class="announcement-group" aria-hidden="true">
+          <span class="announcement-item"><i></i>Everything your store needs, all in one place.</span>
+          <span class="announcement-item"><i></i>Explore the Nova demo store.</span>
+          <span class="announcement-item"><i></i>Manage products, orders, and inventory with clarity.</span>
+          <span class="announcement-item"><i></i>Discover a smarter way to organize your store.</span>
+        </div>
+      </div>
+    </aside>
+
     <main id="main-content">
       <section class="hero-section" aria-labelledby="hero-title">
         <div class="landing-container hero-grid">
@@ -63,7 +93,7 @@
           </div>
 
           <div class="hero-visual">
-            <img class="hero-image" src="https://images.pexels.com/photos/5632402/pexels-photo-5632402.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400" alt="A shopping basket and paper shopping bag against a soft lavender background" width="1300" height="867" fetchpriority="high">
+            <img class="hero-image" src="assets/images/nova-hero-banner.jpeg" alt="Nova ecommerce management workspace with product, order, and inventory insights" width="1344" height="672" fetchpriority="high">
             <div class="hero-store-panel" aria-hidden="true">
               <div class="hero-store-panel-header">
                 <span class="hero-store-brand"><span aria-hidden="true">n</span> nova.</span>
