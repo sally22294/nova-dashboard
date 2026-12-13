@@ -11,14 +11,14 @@ const DEMO_ORDER_KEY = "nova-demo-store-orders-v1";
 const DEMO_INVENTORY_KEY = "nova-demo-store-inventory-v1";
 
 const demoProducts = [
-  { id: "demo_tshirt_1", name: "Velocity Training T-Shirt", sku: "SPR-TSH-001", category: "T-Shirts", price: 34, quantity: 24, lowStockThreshold: 5, image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85", description: "Lightweight moisture-moving training tee for everyday workouts.", createdAt: "2026-12-01T10:00:00.000Z", updatedAt: "2026-12-01T10:00:00.000Z", storeId: DEMO_STORE_ID },
-  { id: "demo_shorts_1", name: "Motion Flex Shorts", sku: "SPR-SHT-002", category: "Shorts", price: 42, quantity: 18, lowStockThreshold: 5, image: "https://images.unsplash.com/photo-1598971639058-fab3c3109a00?auto=format&fit=crop&w=900&q=85", description: "Flexible sports shorts with a comfortable everyday fit.", createdAt: "2026-12-01T10:00:00.000Z", updatedAt: "2026-12-01T10:00:00.000Z", storeId: DEMO_STORE_ID },
-  { id: "demo_hoodie_1", name: "Apex Performance Hoodie", sku: "SPR-HOD-003", category: "Gym Clothes", price: 68, quantity: 14, lowStockThreshold: 4, image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85", description: "A warm performance layer for training and recovery.", createdAt: "2026-12-01T10:00:00.000Z", updatedAt: "2026-12-01T10:00:00.000Z", storeId: DEMO_STORE_ID },
-  { id: "demo_shoe_1", name: "Stride Road Running Shoes", sku: "SPR-SHO-004", category: "Shoes", price: 96, quantity: 12, lowStockThreshold: 3, image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85", description: "Responsive running shoes for road sessions and daily movement.", createdAt: "2026-12-01T10:00:00.000Z", updatedAt: "2026-12-01T10:00:00.000Z", storeId: DEMO_STORE_ID },
-  { id: "demo_jacket_1", name: "Tempo Training Jacket", sku: "SPR-JKT-005", category: "Gym Clothes", price: 82, quantity: 9, lowStockThreshold: 3, image: "https://images.unsplash.com/photo-1544966503-7cc5ac882d5f?auto=format&fit=crop&w=900&q=85", description: "A lightweight jacket for warm-ups and outdoor training.", createdAt: "2026-12-01T10:00:00.000Z", updatedAt: "2026-12-01T10:00:00.000Z", storeId: DEMO_STORE_ID },
-  { id: "demo_bag_1", name: "Core Gym Duffel", sku: "SPR-BAG-006", category: "Accessories", price: 58, quantity: 16, lowStockThreshold: 4, image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85", description: "A streamlined carryall for gym gear and everyday essentials.", createdAt: "2026-12-01T10:00:00.000Z", updatedAt: "2026-12-01T10:00:00.000Z", storeId: DEMO_STORE_ID },
-  { id: "demo_top_1", name: "Form Ribbed Training Top", sku: "SPR-TOP-007", category: "T-Shirts", price: 38, quantity: 20, lowStockThreshold: 5, image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=85", description: "A fitted athletic top designed for comfortable movement.", createdAt: "2026-12-01T10:00:00.000Z", updatedAt: "2026-12-01T10:00:00.000Z", storeId: DEMO_STORE_ID },
-  { id: "demo_bottle_1", name: "Trail Steel Bottle", sku: "SPR-BTL-008", category: "Accessories", price: 26, quantity: 30, lowStockThreshold: 8, image: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=900&q=85", description: "A durable insulated bottle for training sessions and commutes.", createdAt: "2026-12-01T10:00:00.000Z", updatedAt: "2026-12-01T10:00:00.000Z", storeId: DEMO_STORE_ID }
+  { id: "demo_tshirt_1", name: "Men's Performance T-Shirt", sku: "PACE-TSH-001", category: "T-Shirts", price: 25, quantity: 24, lowStockThreshold: 5, image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85", description: "A lightweight, sweat-wicking training tee built for comfortable movement from warm-up to cool-down.", sizes: ["S", "M", "L", "XL", "XXL"], colors: ["Black", "White", "Navy"], createdAt: "2026-12-01T10:00:00.000Z", updatedAt: "2026-12-01T10:00:00.000Z", storeId: DEMO_STORE_ID },
+  { id: "demo_top_1", name: "Oversized Gym T-Shirt", sku: "PACE-TSH-002", category: "T-Shirts", price: 30, quantity: 20, lowStockThreshold: 5, image: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=85", description: "A relaxed-fit cotton-blend tee with room to move through lifting sessions and everyday wear.", sizes: ["S", "M", "L", "XL"], colors: ["Black", "Stone", "Olive"], createdAt: "2026-12-01T10:00:00.000Z", updatedAt: "2026-12-01T10:00:00.000Z", storeId: DEMO_STORE_ID },
+  { id: "demo_shorts_1", name: "Training Shorts", sku: "PACE-SHT-003", category: "Shorts", price: 28, quantity: 18, lowStockThreshold: 5, image: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&w=900&q=85", description: "Breathable, flexible shorts with a secure waistband for high-energy training.", sizes: ["S", "M", "L", "XL", "XXL"], colors: ["Black", "Charcoal", "Navy"], createdAt: "2026-12-01T10:00:00.000Z", updatedAt: "2026-12-01T10:00:00.000Z", storeId: DEMO_STORE_ID },
+  { id: "demo_hoodie_1", name: "Sports Hoodie", sku: "PACE-HOD-004", category: "Hoodies", price: 45, quantity: 14, lowStockThreshold: 4, image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85", description: "A soft fleece-lined layer for early starts, post-workout recovery, and cooler days.", sizes: ["S", "M", "L", "XL", "XXL"], colors: ["Black", "Heather Grey", "Navy"], createdAt: "2026-12-01T10:00:00.000Z", updatedAt: "2026-12-01T10:00:00.000Z", storeId: DEMO_STORE_ID },
+  { id: "demo_shoe_1", name: "Running Shoes", sku: "PACE-SHO-005", category: "Footwear", price: 75, quantity: 12, lowStockThreshold: 3, image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85", description: "Cushioned road-running shoes with a responsive feel for daily miles and tempo runs.", sizes: ["7", "8", "9", "10", "11", "12"], colors: ["Black / White", "White / Red"], createdAt: "2026-12-01T10:00:00.000Z", updatedAt: "2026-12-01T10:00:00.000Z", storeId: DEMO_STORE_ID },
+  { id: "demo_bottle_1", name: "Training Sneakers", sku: "PACE-SNK-006", category: "Footwear", price: 65, quantity: 30, lowStockThreshold: 4, image: "https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=900&q=85", description: "Stable, versatile training sneakers designed for gym circuits, strength work, and everyday movement.", sizes: ["7", "8", "9", "10", "11", "12"], colors: ["White / Black", "Black"], createdAt: "2026-12-01T10:00:00.000Z", updatedAt: "2026-12-01T10:00:00.000Z", storeId: DEMO_STORE_ID },
+  { id: "demo_jacket_1", name: "Gym Leggings", sku: "PACE-LGG-007", category: "Leggings", price: 35, quantity: 9, lowStockThreshold: 3, image: "https://images.unsplash.com/photo-1546483875-ad9014c88eba?auto=format&fit=crop&w=900&q=85", description: "Stretch leggings with a supportive high-rise fit for training, stretching, and recovery.", sizes: ["XS", "S", "M", "L", "XL"], colors: ["Black", "Charcoal", "Deep Plum"], createdAt: "2026-12-01T10:00:00.000Z", updatedAt: "2026-12-01T10:00:00.000Z", storeId: DEMO_STORE_ID },
+  { id: "demo_bag_1", name: "Sports Duffle Bag", sku: "PACE-BAG-008", category: "Accessories", price: 32, quantity: 16, lowStockThreshold: 4, image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85", description: "A durable, roomy duffle with organized storage for training gear and daily essentials.", colors: ["Black", "Olive", "Navy"], createdAt: "2026-12-01T10:00:00.000Z", updatedAt: "2026-12-01T10:00:00.000Z", storeId: DEMO_STORE_ID }
 ];
 
 const main = document.querySelector("#storefrontMain");
@@ -89,15 +89,76 @@ function escapeHTML(value) {
   })[character]);
 }
 
+function bindDemoImageFallbacks(root) {
+  if (!isDemo) return;
+  root.querySelectorAll("img[data-demo-image]").forEach((image) => {
+    image.addEventListener("error", () => {
+      const fallback = document.createElement("div");
+      fallback.className = "store-image-fallback";
+      fallback.setAttribute("role", "img");
+      fallback.setAttribute("aria-label", `${image.alt || "Product"} image unavailable`);
+      fallback.textContent = "PACE SPORTSWEAR";
+      image.replaceWith(fallback);
+    }, { once: true });
+  });
+}
+
+function cartItemKey(item) {
+  return `${item.productId}|${item.size || ""}|${item.color || ""}`;
+}
+
+function addProductToCart(product, quantity = 1, options = {}) {
+  if (!product || product.quantity < 1) return false;
+  const cart = getCart();
+  const nextItem = {
+    productId: product.id,
+    quantity: Math.min(product.quantity, Math.max(1, Number(quantity) || 1)),
+    ...(options.size ? { size: options.size } : {}),
+    ...(options.color ? { color: options.color } : {})
+  };
+  const existing = cart.find((item) => cartItemKey(item) === cartItemKey(nextItem));
+  if (existing) existing.quantity = Math.min(product.quantity, existing.quantity + nextItem.quantity);
+  else cart.push(nextItem);
+  setCart(cart);
+  return true;
+}
+
+function defaultProductOptions(product) {
+  const sizes = product.sizes || [];
+  return {
+    size: sizes.includes("M") ? "M" : sizes.includes("9") ? "9" : sizes[0] || "",
+    color: product.colors?.[0] || ""
+  };
+}
+
 function formatMoney(value) {
   return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(value);
 }
 
 function getDemoInventory() {
   const saved = readJSON(DEMO_INVENTORY_KEY, null);
-  if (Array.isArray(saved)) return saved;
-  writeJSON(DEMO_INVENTORY_KEY, demoProducts);
-  return clone(demoProducts);
+  const savedById = new Map();
+  if (Array.isArray(saved)) {
+    saved.forEach((product) => {
+      if (product && typeof product.id === "string" && !savedById.has(product.id)) {
+        savedById.set(product.id, product);
+      }
+    });
+  }
+  const products = demoProducts.map((product) => {
+    const savedProduct = savedById.get(product.id);
+    const quantity = Number.isSafeInteger(savedProduct?.quantity) && savedProduct.quantity >= 0
+      ? savedProduct.quantity
+      : product.quantity;
+    return {
+      ...product,
+      quantity,
+      updatedAt: savedProduct?.updatedAt || product.updatedAt,
+      availabilityStatus: quantity > 0 ? "In stock" : "Out of stock"
+    };
+  });
+  if (JSON.stringify(saved) !== JSON.stringify(products)) writeJSON(DEMO_INVENTORY_KEY, products);
+  return products;
 }
 
 function getProducts() {
@@ -134,17 +195,23 @@ function cartItems() {
   }).filter(Boolean);
 }
 
-function renderProductCard(product) {
+function renderProductCard(product, withDemoActions = false) {
   const unavailable = product.quantity <= 0;
-  return `<article class="store-product-card">
+  const options = defaultProductOptions(product);
+  return `<article class="store-product-card${isDemo ? " store-product-card--demo" : ""}">
     <a href="#product/${encodeURIComponent(product.id)}" aria-label="View ${escapeHTML(product.name)}">
-      ${product.image ? `<img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" loading="lazy">` : `<div style="height:240px;background:#eef0f4"></div>`}
+      ${product.image ? `<img${isDemo ? ' data-demo-image' : ""} src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" loading="lazy">` : `<div style="height:240px;background:#eef0f4"></div>`}
     </a>
     <div class="store-product-card-copy">
       <span class="store-product-category">${escapeHTML(product.category)}</span>
       <h3><a href="#product/${encodeURIComponent(product.id)}">${escapeHTML(product.name)}</a></h3>
       <p>${escapeHTML(product.description || "")}</p>
-      <div class="store-product-footer"><strong class="store-product-price">${formatMoney(product.price)}</strong><span class="store-stock">${unavailable ? "Out of stock" : `${product.quantity} available`}</span></div>
+      <div class="store-product-footer"><strong class="store-product-price">${formatMoney(product.price)}</strong><span class="store-stock">${unavailable ? "Out of stock" : isDemo ? `${product.availabilityStatus || "In stock"} · ${product.quantity} available` : `${product.quantity} available`}</span></div>
+      ${withDemoActions ? `<div class="store-product-card-actions">
+        <small class="store-product-card-quick-variant">Quick add: ${escapeHTML([options.size, options.color].filter(Boolean).join(" · "))}</small>
+        <a class="store-button store-button-secondary" href="#product/${encodeURIComponent(product.id)}">View Product</a>
+        <button class="store-button" type="button" data-demo-add="${escapeHTML(product.id)}" title="Quick add ${escapeHTML(options.size ? `${options.size} · ` : "")}${escapeHTML(options.color)}"${unavailable ? " disabled" : ""}>Add to Cart</button>
+      </div>` : ""}
     </div>
   </article>`;
 }
@@ -169,6 +236,16 @@ function renderPreviewProduct(product) {
   </article>`;
 }
 
+function bindDemoProductActions(root, products) {
+  if (!isDemo) return;
+  root.querySelectorAll("[data-demo-add]").forEach((button) => button.addEventListener("click", () => {
+    const product = products.find((candidate) => candidate.id === button.dataset.demoAdd);
+    if (product && addProductToCart(product, 1, defaultProductOptions(product))) {
+      button.textContent = "Added to Cart";
+    }
+  }));
+}
+
 function renderHome() {
   const products = getProducts();
   const categories = [...new Set(products.map((product) => product.category).filter(Boolean))];
@@ -176,28 +253,35 @@ function renderHome() {
   main.innerHTML = `<section class="store-hero">
     <div class="storefront-container store-hero-grid">
       <div class="store-hero-copy">
-        <span class="store-eyebrow">${isDemo ? "Sportswear collection" : "Official store"}</span>
-        <h1>Move better. Wear better.</h1>
-        <p>Discover ${isDemo ? "training apparel, footwear, and gym essentials" : escapeHTML(storeName) + "'s curated product collection"} made for active everyday life.</p>
-        <div class="store-hero-actions"><a class="store-button" href="#shop">Shop collection</a><a class="store-button store-button-secondary" href="#cart">View cart</a></div>
+        <span class="store-eyebrow">${isDemo ? "PACE Sportswear · Training collection" : "Official store"}</span>
+        <h1>${isDemo ? "Gear up for every goal." : "Move better. Wear better."}</h1>
+        <p>${isDemo ? "Performance apparel, footwear, and training essentials made to move with you, in and out of the gym." : `Discover ${escapeHTML(storeName)}'s curated product collection made for active everyday life.`}</p>
+        <div class="store-hero-actions"><a class="store-button" href="#shop">${isDemo ? "Shop Now" : "Shop collection"}</a><a class="store-button store-button-secondary" href="#cart">View cart</a></div>
       </div>
-      <div class="store-hero-image"><img src="${isDemo ? "https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=1200&q=88" : "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=88"}" alt="${escapeHTML(storeName)} collection"></div>
+      <div class="store-hero-image"><img${isDemo ? ' data-demo-image' : ""} src="${isDemo ? "https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=1200&q=88" : "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=88"}" alt="${escapeHTML(storeName)} collection"></div>
     </div>
   </section>
   <section class="store-section"><div class="storefront-container">
-    <div class="store-section-heading"><div><span class="store-eyebrow">Featured products</span><h2>Built for the next move</h2></div><a class="store-button store-button-secondary" href="#shop">Browse shop</a></div>
+    <div class="store-section-heading"><div><span class="store-eyebrow">Featured products</span><h2>${isDemo ? "Ready for your next session" : "Built for the next move"}</h2></div><a class="store-button store-button-secondary" href="#shop">Browse shop</a></div>
     ${featured.length
-      ? `<div class="store-product-grid">${isPreview ? renderPreviewProduct(featured[0]) : featured.map(renderProductCard).join("")}</div>`
+      ? `<div class="store-product-grid">${isPreview ? renderPreviewProduct(featured[0]) : featured.map((product) => renderProductCard(product, isDemo)).join("")}</div>`
       : isPreview
         ? `<div class="store-product-grid">${renderPreviewProduct(products[0])}</div>`
         : `<div class="empty-store">This store is ready for products. Browse again when the owner adds its catalog.</div>`}
-    ${categories.length ? `<div class="store-promo"><h2>Explore ${escapeHTML(categories.join(" · "))}</h2><p>Find equipment and apparel for training, recovery, and everyday movement.</p></div>` : ""}
+    ${isDemo
+      ? `<div class="store-category-section"><div class="store-section-heading"><div><span class="store-eyebrow">Find your fit</span><h2>Shop by category</h2></div></div><div class="store-category-grid">${categories.map((category) => `<a class="store-category-card" href="#shop/${encodeURIComponent(category)}"><span>${products.filter((product) => product.category === category).length} styles</span><strong>${escapeHTML(category)}</strong><span>Explore collection →</span></a>`).join("")}</div></div>`
+      : categories.length
+        ? `<div class="store-promo"><h2>Explore ${escapeHTML(categories.join(" · "))}</h2><p>Find equipment and apparel for training, recovery, and everyday movement.</p></div>`
+        : ""}
   </div></section>`;
+  bindDemoImageFallbacks(main);
+  bindDemoProductActions(main, featured);
 }
 
-function renderShop() {
+function renderShop(initialCategory = "All") {
+  const products = getProducts();
   main.innerHTML = `<section class="store-section"><div class="storefront-container">
-    <div class="store-section-heading"><div><span class="store-eyebrow">Shop</span><h2>All products</h2><p>Browse the complete collection.</p></div></div>
+    <div class="store-section-heading"><div><span class="store-eyebrow">${isDemo ? "PACE Sportswear" : "Shop"}</span><h2>${isDemo ? `All ${products.length} products` : "All products"}</h2><p>Browse the complete collection.</p></div></div>
     <div class="shop-toolbar"><input id="storeSearch" type="search" placeholder="Search products" aria-label="Search products"><select id="storeCategory" aria-label="Filter category"></select></div>
     <div class="category-pills" id="storeCategoryPills"></div>
     <div class="store-product-grid" id="storeProductGrid"></div>
@@ -206,10 +290,11 @@ function renderShop() {
   const categorySelect = main.querySelector("#storeCategory");
   const grid = main.querySelector("#storeProductGrid");
   const pills = main.querySelector("#storeCategoryPills");
-  const products = getProducts();
   const categories = ["All", ...new Set(products.map((product) => product.category).filter(Boolean))];
+  const selectedCategory = categories.includes(initialCategory) ? initialCategory : "All";
   categorySelect.innerHTML = categories.map((category) => `<option value="${escapeHTML(category)}">${escapeHTML(category)}</option>`).join("");
-  pills.innerHTML = categories.map((category) => `<button class="category-pill${category === "All" ? " is-active" : ""}" type="button" data-category="${escapeHTML(category)}">${escapeHTML(category)}</button>`).join("");
+  categorySelect.value = selectedCategory;
+  pills.innerHTML = categories.map((category) => `<button class="category-pill${category === selectedCategory ? " is-active" : ""}" type="button" data-category="${escapeHTML(category)}">${escapeHTML(category)}</button>`).join("");
 
   function renderFiltered() {
     const term = search.value.trim().toLowerCase();
@@ -218,7 +303,9 @@ function renderShop() {
       (!term || `${product.name} ${product.description} ${product.category}`.toLowerCase().includes(term))
       && (category === "All" || product.category === category)
     ));
-    grid.innerHTML = filtered.length ? filtered.map(renderProductCard).join("") : `<div class="empty-store">No products match this search.</div>`;
+    grid.innerHTML = filtered.length ? filtered.map((product) => renderProductCard(product, isDemo)).join("") : `<div class="empty-store">No products match this search.</div>`;
+    bindDemoImageFallbacks(grid);
+    bindDemoProductActions(grid, filtered);
   }
   search.addEventListener("input", renderFiltered);
   categorySelect.addEventListener("change", () => {
@@ -235,44 +322,68 @@ function renderShop() {
   renderFiltered();
 }
 
+function renderProductOptions(id, label, options) {
+  if (!options?.length) return "";
+  return `<label class="product-option">${label}<select id="${id}" required><option value="">Select ${label.toLowerCase()}</option>${options.map((option) => `<option value="${escapeHTML(option)}">${escapeHTML(option)}</option>`).join("")}</select></label>`;
+}
+
 function renderProduct(productId) {
-  const product = getProducts().find((item) => item.id === productId);
+  const products = getProducts();
+  const product = products.find((item) => item.id === productId);
   if (!product) {
     main.innerHTML = `<section class="store-section"><div class="storefront-container empty-store"><h1>Product unavailable</h1><a class="store-button" href="#shop">Return to shop</a></div></section>`;
     return;
   }
+  const relatedProducts = isDemo
+    ? [
+      ...products.filter((item) => item.id !== product.id && item.category === product.category),
+      ...products.filter((item) => item.id !== product.id && item.category !== product.category)
+    ].slice(0, 4)
+    : [];
   main.innerHTML = `<section class="store-section"><div class="storefront-container product-detail-layout">
-    <div class="product-gallery">${product.image ? `<img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}">` : `<div style="height:520px;background:#eef0f4"></div>`}</div>
+    <div class="product-gallery">${product.image ? `<img${isDemo ? ' data-demo-image' : ""} src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}">` : `<div style="height:520px;background:#eef0f4"></div>`}</div>
     <div class="product-detail-copy">
       <span class="store-eyebrow">${escapeHTML(product.category)}</span>
       <h1>${escapeHTML(product.name)}</h1>
       <p class="product-detail-description">${escapeHTML(product.description || "A quality product from this store.")}</p>
       <div class="product-detail-price">${formatMoney(product.price)}</div>
-      <p class="store-stock">${product.quantity > 0 ? `${product.quantity} available` : "Out of stock"}</p>
+      <p class="store-stock">${product.quantity > 0 ? isDemo ? `${product.availabilityStatus || "In stock"} · ${product.quantity} available` : `${product.quantity} available` : "Out of stock"}</p>
+      ${isDemo ? `<div class="product-option-grid">${renderProductOptions("detailSize", "Size", product.sizes)}${renderProductOptions("detailColor", "Color", product.colors)}</div><p class="checkout-error" id="productError" role="alert" hidden></p>` : ""}
       <div class="quantity-row"><div class="quantity-control"><button type="button" id="detailMinus" aria-label="Decrease quantity">−</button><input id="detailQuantity" type="number" min="1" max="${Math.max(product.quantity, 1)}" value="1" aria-label="Quantity"><button type="button" id="detailPlus" aria-label="Increase quantity">+</button></div></div>
       <button class="store-button" id="addToCart" type="button"${product.quantity <= 0 ? " disabled" : ""}>Add to cart</button>
     </div>
-  </div></section>`;
+  </div></section>
+  ${relatedProducts.length ? `<section class="store-section"><div class="storefront-container">
+    <div class="store-section-heading"><div><span class="store-eyebrow">More to explore</span><h2>Related Products</h2></div></div>
+    <div class="store-product-grid">${relatedProducts.map((item) => renderProductCard(item, true)).join("")}</div>
+  </div></section>` : ""}`;
+  bindDemoImageFallbacks(main);
+  bindDemoProductActions(main, relatedProducts);
   const quantity = main.querySelector("#detailQuantity");
   const max = Math.max(product.quantity, 1);
   main.querySelector("#detailMinus").addEventListener("click", () => { quantity.value = String(Math.max(1, Number(quantity.value) - 1)); });
   main.querySelector("#detailPlus").addEventListener("click", () => { quantity.value = String(Math.min(max, Number(quantity.value) + 1)); });
   main.querySelector("#addToCart").addEventListener("click", () => {
     const requested = Math.max(1, Math.min(max, Number(quantity.value) || 1));
-    const cart = getCart();
-    const existing = cart.find((item) => item.productId === product.id);
-    if (existing) existing.quantity = Math.min(max, existing.quantity + requested);
-    else cart.push({ productId: product.id, quantity: requested });
-    setCart(cart);
+    const options = isDemo
+      ? { size: main.querySelector("#detailSize")?.value, color: main.querySelector("#detailColor")?.value }
+      : {};
+    if (isDemo && ((product.sizes?.length && !options.size) || (product.colors?.length && !options.color))) {
+      const error = main.querySelector("#productError");
+      error.textContent = "Choose an available size and color before adding this item.";
+      error.hidden = false;
+      return;
+    }
+    if (!addProductToCart(product, requested, options)) return;
     window.location.hash = "#cart";
   });
 }
 
-function updateCartItem(productId, quantity) {
+function updateCartItem(itemKey, quantity) {
   const cart = getCart();
-  const product = getProducts().find((item) => item.id === productId);
-  const item = cart.find((candidate) => candidate.productId === productId);
+  const item = cart.find((candidate) => cartItemKey(candidate) === itemKey);
   if (!item) return;
+  const product = getProducts().find((candidate) => candidate.id === item.productId);
   item.quantity = Math.max(1, Math.min(product?.quantity || 1, quantity));
   setCart(cart);
   renderCart();
@@ -284,23 +395,24 @@ function renderCart() {
   main.innerHTML = `<section class="store-section"><div class="storefront-container">
     <div class="store-section-heading"><div><span class="store-eyebrow">Shopping cart</span><h2>Your cart</h2></div><a class="store-button store-button-secondary" href="#shop">Continue shopping</a></div>
     ${items.length ? `<div class="cart-layout"><div class="cart-items">${items.map((item) => `<article class="cart-item">
-      ${item.product.image ? `<img src="${escapeHTML(item.product.image)}" alt="${escapeHTML(item.product.name)}">` : `<div style="width:100px;height:110px;background:#eef0f4"></div>`}
-      <div><h3>${escapeHTML(item.product.name)}</h3><span class="cart-item-price">${formatMoney(item.product.price)} each</span></div>
-      <div class="cart-item-actions"><div class="quantity-control"><button type="button" data-cart-minus="${escapeHTML(item.productId)}" aria-label="Decrease ${escapeHTML(item.product.name)}">−</button><input type="number" value="${item.quantity}" min="1" max="${item.product.quantity}" aria-label="Quantity for ${escapeHTML(item.product.name)}" data-cart-input="${escapeHTML(item.productId)}"><button type="button" data-cart-plus="${escapeHTML(item.productId)}" aria-label="Increase ${escapeHTML(item.product.name)}">+</button></div><button class="store-button store-button-danger" type="button" data-cart-remove="${escapeHTML(item.productId)}">Remove</button></div>
+      ${item.product.image ? `<img${isDemo ? ' data-demo-image' : ""} src="${escapeHTML(item.product.image)}" alt="${escapeHTML(item.product.name)}">` : `<div style="width:100px;height:110px;background:#eef0f4"></div>`}
+      <div><h3>${escapeHTML(item.product.name)}</h3>${item.size || item.color ? `<span class="cart-item-variant">${[item.size && `Size: ${item.size}`, item.color && `Color: ${item.color}`].filter(Boolean).map(escapeHTML).join(" · ")}</span>` : ""}<span class="cart-item-price">${formatMoney(item.product.price)} each</span></div>
+      <div class="cart-item-actions"><div class="quantity-control"><button type="button" data-cart-minus="${escapeHTML(cartItemKey(item))}" aria-label="Decrease ${escapeHTML(item.product.name)}">−</button><input type="number" value="${item.quantity}" min="1" max="${item.product.quantity}" aria-label="Quantity for ${escapeHTML(item.product.name)}" data-cart-input="${escapeHTML(cartItemKey(item))}"><button type="button" data-cart-plus="${escapeHTML(cartItemKey(item))}" aria-label="Increase ${escapeHTML(item.product.name)}">+</button></div><button class="store-button store-button-danger" type="button" data-cart-remove="${escapeHTML(cartItemKey(item))}">Remove</button></div>
     </article>`).join("")}</div><aside class="cart-summary"><div class="cart-summary-row"><span>Subtotal</span><strong>${formatMoney(subtotal)}</strong></div><div class="cart-summary-row"><span>Payment</span><strong>Cash on Delivery</strong></div><div class="cart-summary-row cart-summary-total"><span>Total</span><strong>${formatMoney(subtotal)}</strong></div><a class="store-button" style="width:100%;margin-top:14px" href="#checkout">Proceed to checkout</a></aside></div>`
       : `<div class="empty-store"><h2>Your cart is empty</h2><a class="store-button" href="#shop">Browse products</a></div>`}
   </div></section>`;
+  bindDemoImageFallbacks(main);
   main.querySelectorAll("[data-cart-minus]").forEach((button) => button.addEventListener("click", () => {
-    const item = getCart().find((candidate) => candidate.productId === button.dataset.cartMinus);
-    if (item) updateCartItem(item.productId, item.quantity - 1);
+    const item = getCart().find((candidate) => cartItemKey(candidate) === button.dataset.cartMinus);
+    if (item) updateCartItem(button.dataset.cartMinus, item.quantity - 1);
   }));
   main.querySelectorAll("[data-cart-plus]").forEach((button) => button.addEventListener("click", () => {
-    const item = getCart().find((candidate) => candidate.productId === button.dataset.cartPlus);
-    if (item) updateCartItem(item.productId, item.quantity + 1);
+    const item = getCart().find((candidate) => cartItemKey(candidate) === button.dataset.cartPlus);
+    if (item) updateCartItem(button.dataset.cartPlus, item.quantity + 1);
   }));
   main.querySelectorAll("[data-cart-input]").forEach((input) => input.addEventListener("change", () => updateCartItem(input.dataset.cartInput, Number(input.value) || 1)));
   main.querySelectorAll("[data-cart-remove]").forEach((button) => button.addEventListener("click", () => {
-    setCart(getCart().filter((item) => item.productId !== button.dataset.cartRemove));
+    setCart(getCart().filter((item) => cartItemKey(item) !== button.dataset.cartRemove));
     renderCart();
   }));
   if (!items.length) updateCartCount();
@@ -455,7 +567,9 @@ function placeDemoOrder(items, values) {
       productName: item.product.name,
       quantity: item.quantity,
       unitPrice: item.product.price,
-      lineTotal: roundMoney(item.product.price * item.quantity)
+      lineTotal: roundMoney(item.product.price * item.quantity),
+      ...(item.size ? { size: item.size } : {}),
+      ...(item.color ? { color: item.color } : {})
     })),
     paymentMethod: "Cash on Delivery",
     subtotal,
@@ -485,7 +599,7 @@ function renderCheckout() {
         <p class="checkout-error" id="checkoutError" role="alert" hidden></p>
         <button class="store-button" type="submit">Place COD order</button>
       </form>
-      <aside class="cart-summary"><h3>Order summary</h3>${items.map((item) => `<div class="cart-summary-row"><span>${escapeHTML(item.product.name)} × ${item.quantity}</span><strong>${formatMoney(item.product.price * item.quantity)}</strong></div>`).join("")}<div class="cart-summary-row cart-summary-total"><span>Total</span><strong>${formatMoney(subtotal)}</strong></div><p class="store-stock">Payment method: Cash on Delivery</p></aside>
+      <aside class="cart-summary"><h3>Order summary</h3>${items.map((item) => `<div class="cart-summary-row"><span>${escapeHTML(item.product.name)}${item.size || item.color ? `<small>${[item.size && `Size: ${item.size}`, item.color && `Color: ${item.color}`].filter(Boolean).map(escapeHTML).join(" · ")}</small>` : ""} × ${item.quantity}</span><strong>${formatMoney(item.product.price * item.quantity)}</strong></div>`).join("")}<div class="cart-summary-row cart-summary-total"><span>Total</span><strong>${formatMoney(subtotal)}</strong></div><p class="store-stock">Payment method: Cash on Delivery</p></aside>
     </div>
   </div></section>`;
 
@@ -535,11 +649,11 @@ function renderConfirmation(order, warnings = []) {
 }
 
 function renderRoute() {
-  const route = window.location.hash.replace(/^#/, "") || "home";
-  if (route === "shop") renderShop();
+  const [route, ...routeParts] = (window.location.hash.replace(/^#/, "") || "home").split("/");
+  if (route === "shop") renderShop(routeParts.length ? decodeURIComponent(routeParts.join("/")) : "All");
   else if (route === "cart") renderCart();
   else if (route === "checkout") renderCheckout();
-  else if (route.startsWith("product/")) renderProduct(decodeURIComponent(route.slice("product/".length)));
+  else if (route === "product") renderProduct(decodeURIComponent(routeParts.join("/")));
   else renderHome();
   main.focus({ preventScroll: true });
   window.scrollTo(0, 0);
