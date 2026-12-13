@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#171B34">
+    <title>Super Admin · Nova</title>
+    <link rel="stylesheet" href="css/landing.css">
+    <link rel="stylesheet" href="css/public.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <script type="module" src="js/admin.js"></script>
+  </head>
+  <body class="admin-page">
+    <div class="admin-shell">
+      <aside class="admin-sidebar" aria-label="Super Admin navigation">
+        <a class="brand admin-brand" href="super-admin.html"><span class="brand-mark" aria-hidden="true">n</span><span>nova<span class="brand-period">.</span></span></a>
+        <span class="admin-role-label">Super Admin</span>
+        <nav class="admin-nav" id="adminNav">
+          <button type="button" data-admin-page="overview" class="is-active" aria-current="page">Overview</button>
+          <button type="button" data-admin-page="stores">Store Management</button>
+          <button type="button" data-admin-page="users">User Management</button>
+          <button type="button" data-admin-page="subscriptions">Subscriptions</button>
+          <button type="button" data-admin-page="analytics">Platform Analytics</button>
+          <button type="button" data-admin-page="settings">Platform Settings</button>
+          <button type="button" data-admin-page="messages">Contact Messages</button>
+        </nav>
+        <button class="admin-logout" id="adminLogout" type="button">Logout</button>
+      </aside>
+      <main class="admin-main" id="adminMain">
+        <header class="admin-topbar"><div><span>Platform administration</span><h1 id="adminPageTitle">Overview</h1></div><span class="admin-session" id="adminSession">Super Admin</span></header>
+        <div class="admin-content" id="adminContent" aria-live="polite"></div>
+      </main>
+    </div>
+  </body>
+</html>

@@ -54,7 +54,7 @@ const demoCustomers = [
 ];
 
 function cloneCustomers(customers) {
-  return customers.map((customer) => ({ ...customer }));
+  return customers.map((customer) => ({ ...customer, storeId: customer.storeId || "store_studio_sol" }));
 }
 
 function isValidDate(value) {
@@ -235,6 +235,7 @@ export function createCustomerRepository() {
       const now = new Date().toISOString();
       const customer = {
         id: createCustomerId(),
+        storeId: "store_studio_sol",
         name: values.name.trim(),
         email: values.email.trim(),
         phone: values.phone.trim(),

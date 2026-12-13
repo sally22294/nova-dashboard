@@ -77,7 +77,7 @@ const demoOrders = [
 ];
 
 function cloneOrder(order) {
-  return { ...order, items: order.items.map((item) => ({ ...item })) };
+  return { ...order, storeId: order.storeId || "store_studio_sol", items: order.items.map((item) => ({ ...item })) };
 }
 
 function isValidDate(value) {

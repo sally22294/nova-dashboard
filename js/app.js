@@ -13,12 +13,38 @@ import { createProductRepository, getStockStatus } from "./product-storage.js";
 import { initProducts } from "./products.js";
 import { createSettingsRepository } from "./settings-storage.js";
 import { formatNumber, setFormattingPreferences } from "./formatting.js";
+import { logout, requireRole } from "./auth.js";
+
+const currentSession = requireRole("store_owner");
+if (!currentSession) throw new Error("Store Owner authentication required.");
+const dashboardStoreId = currentSession.storeId;
 
 const toastRegion = document.querySelector("#toastRegion");
-const productRepository = createProductRepository();
-const orderRepository = createOrderRepository();
-const customerRepository = createCustomerRepository();
-const movementRepository = createInventoryMovementRepository();
+function createStoreScopedRepository(repository, storeId) {
+  return new Proxy(repository, {
+    get(target, property) {
+      if (property === "getAll") {
+        return () => target.getAll().filter((record) => !record.storeId || record.storeId === storeId);
+      }
+      if (property === "save") {
+        return (nextRecords) => {
+          const retained = target.getAll().filter((record) => record.storeId && record.storeId !== storeId);
+          target.save([
+            ...retained,
+            ...nextRecords.map((record) => ({ ...record, storeId }))
+          ]);
+        };
+      }
+      const value = target[property];
+      return typeof value === "function" ? value.bind(target) : value;
+    }
+  });
+}
+
+const productRepository = createStoreScopedRepository(createProductRepository(), dashboardStoreId);
+const orderRepository = createStoreScopedRepository(createOrderRepository(), dashboardStoreId);
+const customerRepository = createStoreScopedRepository(createCustomerRepository(), dashboardStoreId);
+const movementRepository = createStoreScopedRepository(createInventoryMovementRepository(), dashboardStoreId);
 const settingsRepository = createSettingsRepository();
 const dashboardRoot = document.querySelector("#dashboardRoot");
 const pageTitle = document.querySelector("#pageTitle");
@@ -177,6 +203,8 @@ const notificationToggle = document.querySelector("#notificationToggle");
 const notificationPanel = document.querySelector("#notificationPanel");
 const profileToggle = document.querySelector("#profileToggle");
 const profileMenu = document.querySelector("#profileMenu");
+profileToggle.querySelector(".profile-copy strong").textContent = currentSession.displayName;
+profileMenu.querySelector(".profile-menu-account strong").textContent = currentSession.displayName;
 notificationToggle.addEventListener("click", () => {
   const isExpanded = notificationToggle.getAttribute("aria-expanded") === "true";
   notificationToggle.setAttribute("aria-expanded", String(!isExpanded));
@@ -199,6 +227,7 @@ document.querySelector("#profileSettings").addEventListener("click", () => {
   closeProfileMenu();
   document.querySelector('#sidebar [data-page="Settings"]').click();
 });
+document.querySelector("#profileLogout").addEventListener("click", logout);
 
 document.addEventListener("click", (event) => {
   if (!event.target.closest(".notification-wrap")) {

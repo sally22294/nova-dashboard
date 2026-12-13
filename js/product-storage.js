@@ -18,7 +18,7 @@ const demoProducts = [
 ];
 
 function cloneProducts(products) {
-  return products.map((product) => ({ ...product }));
+  return products.map((product) => ({ ...product, storeId: product.storeId || "store_studio_sol" }));
 }
 
 function isProductRecord(product) {

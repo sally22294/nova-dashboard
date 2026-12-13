@@ -3,7 +3,7 @@ export const STOCK_IN_REASONS = ["Supplier Restock", "Returned Items", "Opening 
 export const STOCK_OUT_REASONS = ["Damaged Items", "Lost Items", "Internal Use", "Correction", "Other"];
 
 function cloneMovement(movement) {
-  return { ...movement };
+  return { ...movement, storeId: movement.storeId || "store_studio_sol" };
 }
 
 function isValidDate(value) {

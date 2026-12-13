@@ -1,141 +1,463 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#202c26">
-    <meta name="description" content="Nova store overview and operations dashboard.">
-    <title>Dashboard · Nova</title>
-    <link rel="stylesheet" href="css/style.css">
-    <script type="module" src="js/app.js"></script>
+    <meta name="theme-color" content="#171B34">
+    <meta name="description" content="Manage products, orders, inventory, customers, and store performance with Nova's ecommerce management platform.">
+    <title>Nova — Everything your store needs</title>
+    <link rel="stylesheet" href="css/landing.css">
+    <link rel="stylesheet" href="css/public.css">
+    <script type="module">
+      import { initLoginModal } from "./js/auth.js";
+      initLoginModal();
+    </script>
   </head>
-  <body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
+  <body class="landing-page">
+    <a class="landing-skip" href="#main-content">Skip to content</a>
 
-    <div class="app-shell">
-      <aside class="sidebar" id="sidebar" aria-label="Main sidebar">
-        <a class="brand" href="./" aria-label="Nova dashboard home">
+    <header class="site-header">
+      <div class="landing-container header-inner">
+        <a class="brand" href="index.html" aria-label="Nova home">
           <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 36 36" fill="none"><path d="M8 26V10l20 16V10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="28" cy="10" r="2" fill="#D98B70"/></svg>
+            <svg viewBox="0 0 36 36" fill="none">
+              <path d="M8 26V10l20 16V10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="28" cy="10" r="2" fill="currentColor"/>
+            </svg>
           </span>
-          <span class="brand-name">nova<span>.</span></span>
+          <span>nova<span class="brand-period">.</span></span>
         </a>
 
-        <div class="sidebar-label">Workspace</div>
-        <nav class="primary-nav" aria-label="Primary navigation">
-          <button class="nav-link is-active" type="button" data-page="Dashboard" aria-current="page">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
-            <span>Dashboard</span>
-          </button>
-          <button class="nav-link" type="button" data-page="Orders">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
-            <span>Orders</span><span class="nav-count" id="ordersNavCount">0</span>
-          </button>
-          <button class="nav-link" type="button" data-page="Products">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 8.5 4.5v9L12 21l-8.5-4.5v-9L12 3Z"/><path d="m3.8 7.7 8.2 4.5 8.2-4.5M12 12.2V21"/></svg>
-            <span>Products</span>
-          </button>
-          <button class="nav-link" type="button" data-page="Inventory">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z"/><path d="m4.5 7.8 7.5 4.3 7.5-4.3M12 12v8.5M8 5.3l8 4.5"/></svg>
-            <span>Inventory</span><span class="nav-dot" id="inventoryNavDot" aria-label="Products need restocking"></span>
-          </button>
-          <button class="nav-link" type="button" data-page="Customers">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20"/><circle cx="9.5" cy="7" r="3.5"/><path d="M17 11a3.5 3.5 0 0 0 0-7M21 20v-1.5a4 4 0 0 0-3-3.87"/></svg>
-            <span>Customers</span>
-          </button>
-          <button class="nav-link" type="button" data-page="Analytics">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/></svg>
-            <span>Analytics</span>
-          </button>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="#features">Platform</a>
+          <a href="#stores">Stores</a>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#pricing">Plans</a>
+          <a href="#faq">FAQ</a>
         </nav>
 
-        <div class="sidebar-label sidebar-label--settings">Manage</div>
-        <nav class="primary-nav" aria-label="Settings navigation">
-          <button class="nav-link" type="button" data-page="Settings">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.1.9-1.1 1.9-1.4-.5a7.8 7.8 0 0 1-1.5.9l-.2 1.5h-2.2l-.3-1.5a7.8 7.8 0 0 1-1.5-.9l-1.4.5-1.1-1.9 1.1-.9a6 6 0 0 1 0-1.8l-1.1-.9 1.1-1.9 1.4.5a7.8 7.8 0 0 1 1.5-.9l.3-1.5h2.2l.2 1.5a7.8 7.8 0 0 1 1.5.9l1.4-.5 1.1 1.9-1.1.9a6 6 0 0 1 0 1.8Z"/></svg>
-            <span>Settings</span>
-          </button>
-        </nav>
+        <button class="button button-primary header-cta" type="button" data-login-open>Login</button>
+      </div>
+    </header>
 
-        <div class="sidebar-bottom">
-          <div class="store-status"><span class="status-pulse"></span><span>Demo Store</span></div>
-          <div class="plan-selector-wrap">
-            <button class="sidebar-footer plan-selector-button" id="planSelectorToggle" type="button" aria-label="Select demo plan" aria-expanded="false" aria-controls="planPopover">
-              <span class="store-avatar" aria-hidden="true">S</span>
-              <span class="store-details"><strong id="storeName">Studio Sol</strong><small id="currentPlanLabel">Starter · Free</small></span>
-              <svg class="footer-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg>
-            </button>
-            <div class="plan-popover" id="planPopover" aria-label="Current demo plan" hidden></div>
+    <main id="main-content">
+      <section class="hero-section" aria-labelledby="hero-title">
+        <div class="landing-container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Store management, made clearer</p>
+            <h1 id="hero-title">Everything your store needs. <span>All in one place.</span></h1>
+            <p class="hero-description">
+              Manage your online store from one place: add products, organize orders, track inventory, keep customer records, and review business performance.
+            </p>
+            <div class="hero-actions">
+              <button class="button button-primary button-large" type="button" data-login-open>
+                Explore Nova
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                  <path d="M5 12h14m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <a class="button button-quiet button-large" href="#stores">Explore store types</a>
+            </div>
+            <ul class="hero-capabilities" aria-label="Store management capabilities">
+              <li>Products</li>
+              <li>Orders</li>
+              <li>Inventory</li>
+              <li>Customers</li>
+            </ul>
+          </div>
+
+          <div class="hero-visual">
+            <img class="hero-image" src="https://images.pexels.com/photos/5632402/pexels-photo-5632402.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400" alt="A shopping basket and paper shopping bag against a soft lavender background" width="1300" height="867" fetchpriority="high">
+            <div class="hero-store-panel" aria-hidden="true">
+              <div class="hero-store-panel-header">
+                <span class="hero-store-brand"><span aria-hidden="true">n</span> nova.</span>
+                <span class="hero-store-label">STORE OVERVIEW</span>
+              </div>
+              <div class="hero-store-panel-content">
+                <span class="hero-store-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M4 8h16l-1 12H5L4 8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 9V6a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                </span>
+                <span><strong>Your store, organized</strong><small>Products · Orders · Inventory · Customers</small></span>
+              </div>
+            </div>
           </div>
         </div>
-      </aside>
+      </section>
 
-      <div class="main-column">
-        <header class="topbar">
-          <button class="mobile-menu-button icon-button" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-          </button>
-          <div class="topbar-title">
-            <span class="eyebrow" id="pageContext">STUDIO SOL / OVERVIEW</span>
-            <h1 id="pageTitle">Dashboard</h1>
+      <section class="trust-strip" aria-label="Store management capabilities">
+        <div class="landing-container trust-strip-inner">
+          <span>Products</span>
+          <span class="trust-divider" aria-hidden="true"></span>
+          <span>Orders</span>
+          <span class="trust-divider" aria-hidden="true"></span>
+          <span>Inventory</span>
+          <span class="trust-divider" aria-hidden="true"></span>
+          <span>Customers</span>
+        </div>
+      </section>
+
+      <section class="section stores-section" id="stores" aria-labelledby="stores-title">
+        <div class="landing-container">
+          <div class="section-heading">
+            <p class="eyebrow">One platform, many possibilities</p>
+            <h2 id="stores-title">Made for the way <span>you sell.</span></h2>
+            <p>From fashion and skincare to home and electronics, keep the moving parts of your store in one clear view.</p>
           </div>
-          <div class="topbar-actions">
-            <label class="global-search">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
-              <span class="sr-only">Search recent orders</span>
-              <input id="orderSearch" type="search" placeholder="Search" autocomplete="off">
-            </label>
-            <div class="notification-wrap">
-              <button class="icon-button notification-button" id="notificationToggle" type="button" aria-label="Show notifications" aria-expanded="false" aria-controls="notificationPanel">
-                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg>
-                <span class="notification-indicator"></span>
-              </button>
-              <div class="notification-panel" id="notificationPanel" hidden>
-                <div class="notification-heading"><strong>Demo notifications</strong><span>2 examples</span></div>
-                <p><span class="notification-icon notification-icon--terracotta">!</span><span><strong>Sample stock alert</strong><small>Linen Table Runner · 4 left (demo)</small></span></p>
-                <p><span class="notification-icon">↗</span><span><strong>Sample order activity</strong><small>8 demo orders shown</small></span></p>
+          <div class="store-grid">
+            <article class="store-card">
+              <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Clothing racks and shoppers in a fashion boutique" loading="lazy" decoding="async" width="900" height="675">
+              <div class="store-card-copy">
+                <span class="store-category">Fashion</span>
+                <h3>Clothing &amp; apparel</h3>
+                <p>Keep collections, product details, and orders easy to manage.</p>
               </div>
+            </article>
+            <article class="store-card">
+              <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Skincare and beauty products arranged on a counter" loading="lazy" decoding="async" width="900" height="675">
+              <div class="store-card-copy">
+                <span class="store-category">Beauty</span>
+                <h3>Skincare &amp; wellness</h3>
+                <p>Organize product assortments and keep stock levels in view.</p>
+              </div>
+            </article>
+            <article class="store-card">
+              <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Warm, modern living room with curated home furnishings" loading="lazy" decoding="async" width="900" height="675">
+              <div class="store-card-copy">
+                <span class="store-category">Home &amp; lifestyle</span>
+                <h3>Home essentials</h3>
+                <p>Bring product records, customer details, and orders together.</p>
+              </div>
+            </article>
+            <article class="store-card">
+              <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="A collection of jewelry and fashion accessories" loading="lazy" decoding="async" width="900" height="675">
+              <div class="store-card-copy">
+                <span class="store-category">Accessories</span>
+                <h3>Jewelry &amp; accessories</h3>
+                <p>Keep your catalog and day-to-day order activity organized.</p>
+              </div>
+            </article>
+            <article class="store-card">
+              <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Consumer electronics and devices displayed on a desk" loading="lazy" decoding="async" width="900" height="675">
+              <div class="store-card-copy">
+                <span class="store-category">Electronics</span>
+                <h3>Technology &amp; devices</h3>
+                <p>Review product availability, order statuses, and store activity.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section features-section" id="features" aria-labelledby="features-title">
+        <div class="landing-container">
+          <div class="section-heading">
+            <p class="eyebrow">A connected workspace</p>
+            <h2 id="features-title">The essentials, <span>beautifully organized.</span></h2>
+            <p>Explore a unified view of everyday store management, from the first order to performance insights.</p>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature-card">
+              <span class="feature-icon feature-icon-indigo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7"/></svg>
+              </span>
+              <h3>Business overview</h3>
+              <p>Track key business indicators and review store activity from a single overview.</p>
+            </article>
+            <article class="feature-card">
+              <span class="feature-icon feature-icon-sky" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M5 8h14l1 12H4L5 8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 9V6a3 3 0 0 1 6 0v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </span>
+              <h3>Order management</h3>
+              <p>Manage order records, update statuses, and keep order details organized.</p>
+            </article>
+            <article class="feature-card">
+              <span class="feature-icon feature-icon-violet" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="m12 3 8.5 4.5v9L12 21l-8.5-4.5v-9L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m3.8 7.7 8.2 4.5 8.2-4.5M12 12.2V21" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              </span>
+              <h3>Product catalog</h3>
+              <p>Organize product details and keep your catalog easy to search and maintain.</p>
+            </article>
+            <article class="feature-card">
+              <span class="feature-icon feature-icon-lavender" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m4.5 7.8 7.5 4.3 7.5-4.3M12 12v8.5" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              </span>
+              <h3>Inventory tracking</h3>
+              <p>Review stock levels, make adjustments, and follow inventory movements.</p>
+            </article>
+            <article class="feature-card">
+              <span class="feature-icon feature-icon-sky" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="9.5" cy="7" r="3.5" stroke="currentColor" stroke-width="1.7"/><path d="M17 11a3.5 3.5 0 0 0 0-7M21 20v-1.5a4 4 0 0 0-3-3.87" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </span>
+              <h3>Customer profiles</h3>
+              <p>Keep customer profiles and order histories easy to find in one place.</p>
+            </article>
+            <article class="feature-card">
+              <span class="feature-icon feature-icon-indigo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V5M4 19h17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="m7 15 4-4 3 2 6-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <h3>Analytics and insights</h3>
+              <p>Review revenue trends and product, order, and customer insights.</p>
+            </article>
+          </div>
+          <p class="section-footnote">Bring the essential workflows of your online store together in one organized workspace.</p>
+        </div>
+      </section>
+
+      <section class="section preview-section" id="preview" aria-labelledby="preview-title">
+        <div class="landing-container preview-layout">
+          <div class="preview-copy">
+            <p class="eyebrow">Your store workspace</p>
+            <h2 id="preview-title">A clearer view of your store, <span>at every step.</span></h2>
+            <p>Bring products, orders, stock, customer records, and performance indicators into a workspace designed for everyday decisions. Figures shown are examples, not live store data.</p>
+            <ul class="preview-points">
+              <li><span aria-hidden="true">✓</span> Keep key store activity in view</li>
+              <li><span aria-hidden="true">✓</span> Move easily between daily workflows</li>
+              <li><span aria-hidden="true">✓</span> Review products, customers, and performance</li>
+            </ul>
+            <button class="text-link login-text-button" type="button" data-login-open>
+              Explore the workspace
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+
+          <div class="preview-frame" role="img" aria-label="Nova workspace preview with example values that are not connected to live store data">
+            <div class="preview-topbar">
+              <div class="preview-brand"><span class="preview-brand-mark">n</span><strong>nova<span>.</span></strong></div>
+              <span class="preview-topbar-title">Overview</span>
+              <span class="preview-context-label"><i aria-hidden="true"></i> Store workspace</span>
             </div>
-            <div class="topbar-divider"></div>
-            <div class="profile-wrap">
-              <button class="profile-button" id="profileToggle" type="button" aria-label="Toggle Alex Morgan profile menu" aria-expanded="false" aria-controls="profileMenu">
-                <span class="profile-avatar" aria-hidden="true">AM</span>
-                <span class="profile-copy"><strong>Alex Morgan</strong><small>Store owner</small></span>
-                <svg class="profile-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg>
-              </button>
-              <div class="profile-menu" id="profileMenu" aria-label="Profile menu" hidden>
-                <div class="profile-menu-account">
-                  <strong>Alex Morgan</strong>
-                  <span>Store Owner</span>
-                  <span class="profile-demo-indicator">Demo Account</span>
+            <div class="preview-app">
+              <aside class="preview-sidebar" aria-hidden="true">
+                <span class="preview-side-label">Workspace</span>
+                <span class="preview-side-link is-current"><i class="preview-mini-icon">▦</i> Overview</span>
+                <span class="preview-side-link"><i class="preview-mini-icon">▤</i> Orders</span>
+                <span class="preview-side-link"><i class="preview-mini-icon">◇</i> Products</span>
+                <span class="preview-side-link"><i class="preview-mini-icon">⬡</i> Inventory</span>
+                <span class="preview-side-link"><i class="preview-mini-icon">◉</i> Customers</span>
+                <span class="preview-side-link"><i class="preview-mini-icon">⌁</i> Analytics</span>
+                <div class="preview-sidebar-bottom">Store operations</div>
+              </aside>
+              <div class="preview-main" aria-hidden="true">
+                <div class="preview-welcome">
+                  <div>
+                    <span class="preview-overline">Store / Overview</span>
+                    <h3>Your business at a glance</h3>
+                  </div>
+                  <span class="preview-date">Last 30 days <b>⌄</b></span>
                 </div>
-                <button class="profile-menu-item" id="profileSettings" type="button">
-                  <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.1.9-1.1 1.9-1.4-.5a7.8 7.8 0 0 1-1.5.9l-.2 1.5h-2.2l-.3-1.5a7.8 7.8 0 0 1-1.5-.9l-1.4.5-1.1-1.9 1.1-.9a6 6 0 0 1 0-1.8l-1.1-.9 1.1-1.9 1.4.5a7.8 7.8 0 0 1 1.5-.9l.3-1.5h2.2l.2 1.5a7.8 7.8 0 0 1 1.5.9l1.4-.5 1.1 1.9-1.1.9a6 6 0 0 1 0 1.8Z"/></svg>
-                  <span>Settings</span>
-                </button>
+                <div class="preview-metrics">
+                  <div class="preview-metric">
+                    <span>Total sales</span>
+                    <strong>$—</strong>
+                    <small class="metric-positive">Sales overview</small>
+                  </div>
+                  <div class="preview-metric">
+                    <span>Orders</span>
+                    <strong>—</strong>
+                    <small>Order overview</small>
+                  </div>
+                  <div class="preview-metric">
+                    <span>Average order</span>
+                    <strong>$—</strong>
+                    <small>Average order</small>
+                  </div>
+                </div>
+                <div class="preview-lower">
+                  <div class="preview-chart-card">
+                    <div class="preview-card-heading"><span><strong>Performance trend</strong><small>Example visualization</small></span><b>Overview</b></div>
+                    <svg class="preview-chart" viewBox="0 0 520 170" fill="none" aria-hidden="true">
+                      <path d="M30 135H500M30 95H500M30 55H500M30 15H500" stroke="#E9EAFE" stroke-width="1"/>
+                      <path d="M30 124C68 115 73 97 108 105s47-42 81-34 46 20 78 4 45 12 75-9 49-14 72-37 47 5 86-12" stroke="#635BFF" stroke-width="3" stroke-linecap="round"/>
+                      <path d="M30 124C68 115 73 97 108 105s47-42 81-34 46 20 78 4 45 12 75-9 49-14 72-37 47 5 86-12V150H30V124Z" fill="url(#preview-fill)"/>
+                      <defs>
+                        <linearGradient id="preview-fill" x1="260" y1="17" x2="260" y2="150" gradientUnits="userSpaceOnUse">
+                          <stop stop-color="#635BFF" stop-opacity=".2"/>
+                          <stop offset="1" stop-color="#E9EAFE" stop-opacity=".08"/>
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                    <div class="preview-axis"><span>Nov 1</span><span>Nov 10</span><span>Nov 20</span><span>Nov 30</span></div>
+                  </div>
+                  <div class="preview-orders-card">
+                    <div class="preview-card-heading"><span><strong>Order activity</strong><small>Order status overview</small></span><span class="preview-more">•••</span></div>
+                    <div class="preview-order-row"><span class="preview-order-avatar">01</span><span><b>Order details</b><small>Customer record</small></span><i class="preview-status">In progress</i></div>
+                    <div class="preview-order-row"><span class="preview-order-avatar avatar-violet">02</span><span><b>Order details</b><small>Customer record</small></span><i class="preview-status status-done">Complete</i></div>
+                  </div>
+                </div>
               </div>
             </div>
+            <div class="preview-frame-caption">A connected view of your store’s essential workflows</div>
           </div>
-        </header>
+        </div>
+      </section>
 
-        <main class="dashboard-content" id="main-content" tabindex="-1">
-          <div id="dashboardRoot" aria-live="polite"></div>
-        </main>
-      </div>
-    </div>
-    <div class="sidebar-scrim" id="sidebarScrim" hidden></div>
-    <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
-    <dialog class="plan-dialog" id="planDialog" aria-labelledby="planDialogTitle">
-      <div class="plan-dialog-shell">
-        <header class="plan-dialog-header">
-          <div><span class="eyebrow">Demo plans</span><h2 id="planDialogTitle">Choose a plan to preview</h2><p>Fictional tiers for demonstration. Every dashboard feature stays available.</p></div>
-          <button class="icon-button product-dialog-close" id="closePlanDialog" type="button" aria-label="Close plan comparison">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      <section class="section process-section" id="how-it-works" aria-labelledby="process-title">
+        <div class="landing-container">
+          <div class="section-heading">
+            <p class="eyebrow">A practical workflow</p>
+            <h2 id="process-title">Your store, <span>organized day to day.</span></h2>
+            <p>Bring the core tasks of running an online store into one clear, consistent workspace.</p>
+          </div>
+          <div class="process-grid">
+            <article class="process-card">
+              <span class="process-number">01</span>
+              <h3>Organize your products</h3>
+              <p>Maintain product records, details, and stock information in one catalog.</p>
+            </article>
+            <article class="process-card">
+              <span class="process-number">02</span>
+              <h3>Manage your orders</h3>
+              <p>Review order records and keep statuses and details up to date.</p>
+            </article>
+            <article class="process-card">
+              <span class="process-number">03</span>
+              <h3>Understand your business</h3>
+              <p>Track inventory, organize customer records, and review store performance.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section pricing-section" id="pricing" aria-labelledby="pricing-title">
+        <div class="landing-container">
+          <div class="section-heading">
+            <p class="eyebrow">Plans and pricing</p>
+            <h2 id="pricing-title">Flexible plans for <span>your business.</span></h2>
+            <p>Plan details and pricing will be announced soon. Explore Nova’s core store-management capabilities in the meantime.</p>
+          </div>
+          <div class="pricing-grid">
+            <article class="pricing-card">
+              <div class="pricing-card-top">
+                <span class="pricing-tier">Starter</span>
+                <h3>Starter</h3>
+                <p>The essentials for organizing products and day-to-day store operations.</p>
+              </div>
+              <div class="pricing-price"><strong>Coming soon</strong><span>Pricing will be announced later</span></div>
+              <ul>
+                <li>Store overview</li>
+                <li>Product and order management</li>
+                <li>Basic inventory and customer management</li>
+              </ul>
+              <button class="button button-outline" type="button" data-login-open>Explore Nova</button>
+            </article>
+            <article class="pricing-card pricing-card-featured">
+              <span class="popular-label">For growing stores</span>
+              <div class="pricing-card-top">
+                <span class="pricing-tier">Growth</span>
+                <h3>Growth</h3>
+                <p>More ways to understand store activity and performance.</p>
+              </div>
+              <div class="pricing-price"><strong>Coming soon</strong><span>Pricing will be announced later</span></div>
+              <ul>
+                <li>Everything in Starter</li>
+                <li>Analytics and inventory movement history</li>
+                <li>Customer order history and data export</li>
+              </ul>
+              <button class="button button-primary" type="button" data-login-open>Explore Nova</button>
+            </article>
+            <article class="pricing-card">
+              <div class="pricing-card-top">
+                <span class="pricing-tier">Pro</span>
+                <h3>Pro</h3>
+                <p>A broader view of products, orders, inventory, and customers.</p>
+              </div>
+              <div class="pricing-price"><strong>Coming soon</strong><span>Pricing will be announced later</span></div>
+              <ul>
+                <li>Everything in Growth</li>
+                <li>Additional product and order insights</li>
+                <li>Broader inventory and customer oversight</li>
+              </ul>
+              <button class="button button-outline" type="button" data-login-open>Explore Nova</button>
+            </article>
+          </div>
+          <p class="pricing-note">
+            Plan details and pricing are not available yet. Store-management features remain accessible in the current workspace.
+          </p>
+        </div>
+      </section>
+
+      <section class="section faq-section" id="faq" aria-labelledby="faq-title">
+        <div class="landing-container faq-layout">
+          <div class="faq-intro">
+            <p class="eyebrow">Good to know</p>
+            <h2 id="faq-title">Frequently <span>asked questions.</span></h2>
+            <p>Learn more about managing your store with Nova.</p>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>What can I manage with Nova?</summary>
+              <p>Organize products and orders, review inventory, keep customer records, and follow business performance from one workspace.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Does Nova process payments or connect to shipping services?</summary>
+              <p>Payment processing and shipping integrations are not part of Nova’s current store-management experience.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How is store data handled?</summary>
+              <p>The current workspace stores data in this browser and does not sync it to a server.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Are the performance figures live?</summary>
+              <p>No. The workspace figures are examples and are not live analytics from a connected store.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="final-cta" aria-labelledby="final-cta-title">
+        <div class="landing-container final-cta-inner">
+          <div>
+            <p class="eyebrow eyebrow-light">Run your store with clarity</p>
+            <h2 id="final-cta-title">Bring your store’s essentials <span>into focus.</span></h2>
+            <p>Keep products, orders, inventory, customers, and business performance organized in one place.</p>
+          </div>
+          <button class="button button-light button-large" type="button" data-login-open>
+            Explore Nova
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
-        </header>
-        <div class="plan-cards" id="planCards"></div>
-        <p class="plan-dialog-note">Plan selection is visual only. No billing, checkout, or feature restrictions are connected.</p>
+        </div>
+        <div class="cta-orb" aria-hidden="true"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="landing-container footer-main">
+        <div class="footer-brand-block">
+          <a class="brand footer-brand" href="index.html" aria-label="Nova home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none">
+                <path d="M8 26V10l20 16V10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="28" cy="10" r="2" fill="currentColor"/>
+              </svg>
+            </span>
+            <span>nova<span class="brand-period">.</span></span>
+          </a>
+          <p>Manage products, orders, inventory, customers, and store performance with Nova.</p>
+        </div>
+        <div class="footer-links">
+          <div>
+            <strong>Explore</strong>
+            <a href="#features">Platform features</a>
+            <a href="#preview">Store workspace</a>
+            <a href="#pricing">Plans</a>
+            <a href="about.html">About Us</a>
+          </div>
+          <div>
+            <strong>Learn more</strong>
+            <a href="#how-it-works">How it works</a>
+            <a href="#faq">FAQ</a>
+            <a href="contact.html">Contact Us</a>
+            <button class="footer-login-button" type="button" data-login-open>Login</button>
+          </div>
+        </div>
       </div>
-    </dialog>
+      <div class="landing-container footer-bottom">
+        <span>© Nova</span>
+        <span>The current workspace stores data in this browser. Payments and live store connections are not included.</span>
+      </div>
+    </footer>
   </body>
 </html>
