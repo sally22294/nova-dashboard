@@ -7,6 +7,8 @@
     <title>About Us · Nova</title>
     <link rel="stylesheet" href="css/landing.css">
     <link rel="stylesheet" href="css/public.css">
+    <link rel="stylesheet" href="css/motion.css">
+    <script type="module" src="js/landing-motion.js" defer></script>
     <script type="module">
       import { initLoginModal } from "./js/auth.js";
       initLoginModal();
@@ -16,30 +18,33 @@
     <header class="site-header">
       <div class="landing-container header-inner">
         <a class="brand" href="index.html" aria-label="Nova home"><span class="brand-mark" aria-hidden="true">n</span><span>nova<span class="brand-period">.</span></span></a>
-        <nav class="site-nav" aria-label="Main navigation">
+        <nav class="site-nav" id="siteNav" aria-label="Main navigation">
           <a href="about.html" aria-current="page">About Us</a>
           <a href="contact.html">Contact Us</a>
           <a href="store.html?store=sports-pace">Demo Store</a>
         </nav>
-        <button class="button button-primary header-cta" type="button" data-login-open>Login</button>
+        <button class="site-menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="siteNav">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div class="public-auth-actions"><button class="button button-primary header-cta" type="button" data-login-open>Login</button></div>
       </div>
     </header>
     <main class="public-page-main">
       <section class="public-hero">
         <div class="public-hero-inner about-hero-inner">
-          <div class="about-hero-copy">
+          <div class="about-hero-copy" data-reveal>
             <p class="eyebrow"><span class="eyebrow-dot"></span> About Nova</p>
             <h1>Clearer operations for <span>modern stores.</span></h1>
             <p>Nova brings the everyday work of ecommerce management into one organized workspace, helping store owners keep their catalog, orders, inventory, and customer records moving together.</p>
           </div>
-          <img class="about-hero-image" src="assets/images/nova-about.jpeg" alt="A store owner managing products and performance with Nova" width="1344" height="672">
+          <img class="about-hero-image" data-reveal src="assets/images/nova-about.jpeg" alt="A store owner managing products and performance with Nova" width="1344" height="672">
         </div>
       </section>
       <section class="public-section">
         <div class="public-section-grid">
-          <article class="public-card"><h2>One clear workspace</h2><p>Nova is designed to make products, orders, stock levels, customer details, and business activity easier to understand and manage.</p></article>
-          <article class="public-card"><h2>Built around store operations</h2><p>The platform focuses on practical store workflows: maintaining a catalog, processing order information, tracking inventory, and organizing customers.</p></article>
-          <article class="public-card"><h2>Designed to stay focused</h2><p>Nova keeps important information visible while reducing the need to move between disconnected tools for day-to-day store management.</p></article>
+          <article class="public-card" data-reveal><h2>One clear workspace</h2><p>Nova is designed to make products, orders, stock levels, customer details, and business activity easier to understand and manage.</p></article>
+          <article class="public-card" data-reveal><h2>Built around store operations</h2><p>The platform focuses on practical store workflows: maintaining a catalog, processing order information, tracking inventory, and organizing customers.</p></article>
+          <article class="public-card" data-reveal><h2>Designed to stay focused</h2><p>Nova keeps important information visible while reducing the need to move between disconnected tools for day-to-day store management.</p></article>
         </div>
       </section>
     </main>

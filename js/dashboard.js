@@ -36,7 +36,7 @@ function renderChart(range) {
   }).join("");
   const last = points[points.length - 1].split(",");
   return `<svg class="sales-chart" viewBox="0 0 640 215" role="img" aria-label="Sales trend ${range.label.toLowerCase()}">
-    <defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#b9cbb9" stop-opacity=".48"/><stop offset="100%" stop-color="#b9cbb9" stop-opacity="0"/></linearGradient></defs>
+    <defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="var(--landing-indigo)" stop-opacity=".24"/><stop offset="100%" stop-color="var(--landing-lavender)" stop-opacity=".04"/></linearGradient></defs>
     <line class="chart-gridline" x1="${left}" y1="18" x2="${right}" y2="18"/><line class="chart-gridline" x1="${left}" y1="72" x2="${right}" y2="72"/><line class="chart-gridline" x1="${left}" y1="125" x2="${right}" y2="125"/><line class="chart-gridline" x1="${left}" y1="${bottom}" x2="${right}" y2="${bottom}"/>
     ${yLabels}<polygon class="chart-area" points="${area}"/><polyline class="chart-line" points="${line}"/><circle class="chart-point" cx="${last[0]}" cy="${last[1]}" r="4"/>
     ${labels}
@@ -45,10 +45,10 @@ function renderChart(range) {
 
 function renderMetrics(range, totalCustomers) {
   const metrics = [
-    { title: "Total sales", value: range.sales, change: range.salesChange, note: "vs. previous period", icon: "sales", tone: "sage" },
-    { title: "Orders", value: range.orders, change: range.ordersChange, note: "vs. previous period", icon: "orders", tone: "clay" },
-    { title: "Avg. order value", value: range.averageOrder, change: range.averageChange, note: "vs. previous period", icon: "average", tone: "sage" },
-    { title: "Customers", value: formatNumber(totalCustomers), change: "", note: "Saved customer profiles", icon: "customers", tone: "clay" }
+    { title: "Total sales", value: range.sales, change: range.salesChange, note: "vs. previous period", icon: "sales", tone: "indigo" },
+    { title: "Orders", value: range.orders, change: range.ordersChange, note: "vs. previous period", icon: "orders", tone: "violet" },
+    { title: "Avg. order value", value: range.averageOrder, change: range.averageChange, note: "vs. previous period", icon: "average", tone: "indigo" },
+    { title: "Customers", value: formatNumber(totalCustomers), change: "", note: "Saved customer profiles", icon: "customers", tone: "violet" }
   ];
   return metrics.map((metric) => `<article class="metric-card">
     <div class="metric-top"><span class="metric-label">${metric.title}</span><span class="metric-icon metric-icon--${metric.tone}">${icon(metric.icon)}</span></div>
@@ -87,7 +87,7 @@ function escapeHTML(value) {
 
 function renderProductSnapshot(products) {
   if (!products.length) return '<div class="empty-state">No products in your catalog yet.</div>';
-  const tones = ["sage", "clay", "blue", "gold"];
+  const tones = ["indigo", "violet"];
   return products.slice(0, 4).map((product, index) => {
     const status = getStockStatus(product);
     const initials = product.name.trim().split(/\s+/).slice(0, 2).map((word) => word[0]).join("").toUpperCase();

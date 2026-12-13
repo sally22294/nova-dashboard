@@ -209,10 +209,10 @@ export function initProducts(root, repository, onDataChanged = () => {}) {
     const lowStock = products.filter((product) => getStockStatus(product) === "Low Stock").length;
     const outOfStock = products.filter((product) => getStockStatus(product) === "Out of Stock").length;
     stats.innerHTML = [
-      renderStatCard("Total products", products.length, "Across your catalog", "forest"),
-      renderStatCard("Active products", products.length, "Currently listed", "sage"),
+      renderStatCard("Total products", products.length, "Across your catalog", "navy"),
+      renderStatCard("Active products", products.length, "Currently listed", "indigo"),
       renderStatCard("Low stock", lowStock, "At or below threshold", "amber"),
-      renderStatCard("Out of stock", outOfStock, "Needs replenishment", "clay")
+      renderStatCard("Out of stock", outOfStock, "Needs replenishment", "violet")
     ].join("");
   }
 

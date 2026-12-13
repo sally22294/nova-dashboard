@@ -1,0 +1,28 @@
+:root {
+  color-scheme: light;
+  --landing-navy: #171B34;
+  --landing-indigo: #635BFF;
+  --landing-violet: #8B5CF6;
+  --landing-sky: #38BDF8;
+  --landing-cloud: #F7F8FC;
+  --landing-lavender: #E9EAFE;
+  --landing-white: #FFFFFF;
+  --landing-text: #1E293B;
+  --landing-muted: #64748B;
+  --landing-line: rgb(30 41 59 / 9%);
+  --landing-shadow: 0 22px 60px rgb(23 27 52 / 11%);
+  --fw-display: 600;
+  --fw-title: 600;
+  --fw-label: 600;
+  --fw-body: 400;
+  --fw-ui: 500;
+  --landing-indigo-soft: rgb(99 91 255 / 14%);
+  --landing-indigo-focus: rgb(99 91 255 / 16%);
+  --landing-indigo-border: rgb(99 91 255 / 24%);
+  --landing-violet-soft: rgb(139 92 246 / 16%);
+  --landing-violet-border: rgb(139 92 246 / 38%);
+  --landing-violet-hover: rgb(139 92 246 / 24%);
+  --status-green: #16A34A;
+  --status-amber: #D97706;
+  --status-red: #DC2626;
+}

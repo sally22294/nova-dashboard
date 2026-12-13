@@ -27,11 +27,11 @@ function escapeHTML(value) {
   })[character]);
 }
 
-function storefrontUrl(store) {
+function storefrontUrl(store, preview = false) {
   if (!store?.slug) return "";
-  const url = new URL("store.html", window.location.href);
-  url.searchParams.set("store", store.slug);
-  return url.href;
+  const params = new URLSearchParams({ store: store.slug });
+  if (preview) params.set("preview", "1");
+  return `store.html?${params}`;
 }
 
 export function initStoreAppearance(root, storeId, store) {
@@ -91,10 +91,8 @@ export function initStoreAppearance(root, storeId, store) {
   const logoPreview = root.querySelector("#appearanceLogoPreview");
   const fileInput = root.querySelector("#appearanceLogoFile");
   const feedback = root.querySelector("#appearanceFeedback");
-  const frameUrl = storefrontUrl(store);
-  const previewUrl = new URL(frameUrl);
-  previewUrl.searchParams.set("preview", "1");
-  frame.src = `${previewUrl.href}#home`;
+  const frameUrl = storefrontUrl(store, true);
+  frame.src = `${frameUrl}#home`;
 
   function renderLogo() {
     logoPreview.innerHTML = appearance.logo

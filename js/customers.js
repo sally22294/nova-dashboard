@@ -259,14 +259,14 @@ export function initCustomers(
       .filter((item) => item.totalSpent > 0)
       .sort((first, second) => second.totalSpent - first.totalSpent || first.customer.name.localeCompare(second.customer.name))[0];
     statsElement.innerHTML = [
-      renderStatCard("Total customers", formatNumber(customers.length), "Saved customer records", "forest"),
-      renderStatCard("New customers", formatNumber(customers.length - returningCount), "Zero or one paid order", "sage"),
+      renderStatCard("Total customers", formatNumber(customers.length), "Saved customer records", "navy"),
+      renderStatCard("New customers", formatNumber(customers.length - returningCount), "Zero or one paid order", "indigo"),
       renderStatCard("Returning customers", formatNumber(returningCount), "More than one paid order", "amber"),
       renderStatCard(
         "Top customer",
         topCustomer ? escapeHTML(topCustomer.customer.name) : "—",
         topCustomer ? `${formatCurrency(topCustomer.totalSpent)} qualifying spend` : "No qualifying paid orders",
-        "clay",
+        "violet",
         "customer-top-stat"
       )
     ].join("");

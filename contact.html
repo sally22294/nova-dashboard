@@ -7,6 +7,8 @@
     <title>Contact Us · Nova</title>
     <link rel="stylesheet" href="css/landing.css">
     <link rel="stylesheet" href="css/public.css">
+    <link rel="stylesheet" href="css/motion.css">
+    <script type="module" src="js/landing-motion.js" defer></script>
     <script type="module">
       import { initLoginModal } from "./js/auth.js";
       import { initContactForm } from "./js/contact.js";
@@ -18,32 +20,87 @@
     <header class="site-header">
       <div class="landing-container header-inner">
         <a class="brand" href="index.html" aria-label="Nova home"><span class="brand-mark" aria-hidden="true">n</span><span>nova<span class="brand-period">.</span></span></a>
-        <nav class="site-nav" aria-label="Main navigation">
+        <nav class="site-nav" id="siteNav" aria-label="Main navigation">
           <a href="about.html">About Us</a>
           <a href="contact.html" aria-current="page">Contact Us</a>
           <a href="store.html?store=sports-pace">Demo Store</a>
         </nav>
-        <button class="button button-primary header-cta" type="button" data-login-open>Login</button>
+        <button class="site-menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="siteNav">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div class="public-auth-actions"><button class="button button-primary header-cta" type="button" data-login-open>Login</button></div>
       </div>
     </header>
     <main class="public-page-main">
-      <section class="public-section">
-        <div class="contact-layout">
-          <div class="contact-intro">
-            <p class="eyebrow"><span class="eyebrow-dot"></span> Contact Nova</p>
-            <h2>How can we help?</h2>
+      <section class="contact-hero" aria-labelledby="contact-title">
+        <span class="hero-glow hero-glow-violet" aria-hidden="true"></span>
+        <span class="hero-glow hero-glow-sky" aria-hidden="true"></span>
+        <div class="landing-container contact-hero-inner">
+          <div class="contact-hero-copy" data-reveal>
+            <p class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> Contact Nova</p>
+            <h1 id="contact-title">How can we <span>help?</span></h1>
             <p>Send a message to the Nova team. This frontend demo saves submissions in your browser for review by the Super Admin dashboard.</p>
-            <img class="contact-image" src="assets/images/nova-contact.jpeg" alt="Nova customer support and communication workspace" width="1344" height="672">
           </div>
-          <form class="contact-form" id="contactForm" novalidate>
-            <label>Full name<input id="contactName" name="name" type="text" autocomplete="name" required></label>
-            <label>Email<input id="contactEmail" name="email" type="email" autocomplete="email" required></label>
-            <label>Subject<input id="contactSubject" name="subject" type="text" required></label>
-            <label>Message<textarea id="contactMessage" name="message" required></textarea></label>
+          <div class="contact-hero-art" data-reveal>
+            <img class="contact-hero-image" src="assets/images/nova-contact.jpeg" alt="Nova support workspace illustrated on a glowing laptop" width="1344" height="672">
+          </div>
+        </div>
+      </section>
+      <section class="contact-content" aria-label="Contact Nova">
+        <div class="landing-container contact-content-grid">
+          <form class="contact-form" id="contactForm" data-reveal novalidate>
+            <div class="contact-form-heading">
+              <span class="eyebrow">Send a message</span>
+              <h2>Tell us what’s on your mind.</h2>
+            </div>
+            <div class="contact-topic-group" role="group" aria-label="Choose a message topic">
+              <button type="button" class="contact-topic" data-contact-topic="Product question" aria-pressed="false">Product question</button>
+              <button type="button" class="contact-topic" data-contact-topic="Demo request" aria-pressed="false">Demo request</button>
+              <button type="button" class="contact-topic" data-contact-topic="Partnership" aria-pressed="false">Partnership</button>
+              <button type="button" class="contact-topic" data-contact-topic="Other" aria-pressed="false">Other</button>
+            </div>
+            <div class="contact-form-fields">
+              <label class="contact-field">
+                <input id="contactName" name="name" type="text" autocomplete="name" placeholder=" " required>
+                <span>Full name</span><small class="contact-field-error" data-field-error="contactName"></small>
+              </label>
+              <label class="contact-field">
+                <input id="contactEmail" name="email" type="email" autocomplete="email" placeholder=" " required>
+                <span>Email</span><small class="contact-field-error" data-field-error="contactEmail"></small>
+              </label>
+              <label class="contact-field contact-field-full">
+                <input id="contactSubject" name="subject" type="text" placeholder=" " required>
+                <span>Subject</span><small class="contact-field-error" data-field-error="contactSubject"></small>
+              </label>
+              <label class="contact-field contact-field-full contact-field-message">
+                <textarea id="contactMessage" name="message" placeholder=" " required></textarea>
+                <span>Message</span><small class="contact-field-error" data-field-error="contactMessage"></small>
+              </label>
+            </div>
             <p class="contact-error" id="contactError" role="alert" hidden></p>
-            <p class="contact-success" id="contactSuccess" role="status" hidden>Your message was saved successfully.</p>
-            <button class="button button-primary" type="submit">Send message</button>
+            <p class="contact-success" id="contactSuccess" role="status" hidden>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>
+              <span><strong>Message saved</strong><small>Your message was saved successfully.</small></span>
+            </p>
+            <button class="button button-primary contact-submit" type="submit">
+              <span class="contact-submit-label">Send message</span><span class="contact-submit-loading" aria-hidden="true">Saving</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8m-4-4 4 4-4 4"/></svg>
+            </button>
           </form>
+          <aside class="contact-info-list" aria-label="About contacting Nova">
+            <article class="contact-info-card" data-reveal>
+              <span class="contact-info-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8 8.45 5.63a1 1 0 0 0 1.1 0L21 8"/><rect x="3" y="5" width="18" height="14" rx="2"/></svg></span>
+              <div><h3>Messages for Nova</h3><p>Messages submitted here are reviewed by the Nova team.</p></div>
+            </article>
+            <article class="contact-info-card" data-reveal>
+              <span class="contact-info-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"/><path d="M20 12c0 4.46-5.46 7.69-7.36 8.68a1.5 1.5 0 0 1-1.28 0C9.46 19.69 4 16.46 4 12V8.22c0-.8 0-1.2.13-1.55a2.8 2.8 0 0 1 .55-.79c.28-.24.65-.38 1.4-.66l5.36-2.01a1.8 1.8 0 0 1 1.12 0l5.36 2.01c.75.28 1.12.42 1.4.66.24.22.42.49.55.79.13.35.13.75.13 1.55V12Z"/></svg></span>
+              <div><h3>Saved in this browser</h3><p>In this demo, submissions are stored in your browser for the Super Admin dashboard.</p></div>
+            </article>
+            <article class="contact-info-card" data-reveal>
+              <span class="contact-info-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 20c0-2.2-2.7-4-6-4s-6 1.8-6 4"/><path d="M15 13a4 4 0 1 0 0-8"/><circle cx="8" cy="9" r="4"/><path d="M2 20c0-2.2 2.7-4 6-4s6 1.8 6 4"/></svg></span>
+              <div><h3>What to write about</h3><p>Use the form for product questions, demo requests, partnerships, or other notes.</p></div>
+            </article>
+          </aside>
         </div>
       </section>
     </main>

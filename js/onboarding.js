@@ -14,9 +14,8 @@ function readProgress(storeId) {
 
 function storefrontUrl(store) {
   if (!store?.slug) return "";
-  const url = new URL("store.html", window.location.href);
-  url.searchParams.set("store", store.slug);
-  return url.href;
+  const params = new URLSearchParams({ store: store.slug });
+  return `store.html?${params}`;
 }
 
 function escapeHTML(value) {

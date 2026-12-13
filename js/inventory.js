@@ -280,10 +280,10 @@ export function initInventory(root, productRepository, movementRepository, onDat
     }, 0);
 
     stats.innerHTML = [
-      renderStatCard("Total units", formatNumber(totalUnits), "Across all products", "forest"),
+      renderStatCard("Total units", formatNumber(totalUnits), "Across all products", "navy"),
       renderStatCard("Low stock", formatNumber(lowStock), "At or below threshold", "amber"),
-      renderStatCard("Out of stock", formatNumber(outOfStock), "Needs replenishment", "clay"),
-      renderStatCard("Inventory value", formatCurrency(inventoryValueCents / 100), "Current price × stock", "sage")
+      renderStatCard("Out of stock", formatNumber(outOfStock), "Needs replenishment", "violet"),
+      renderStatCard("Inventory value", formatCurrency(inventoryValueCents / 100), "Current price × stock", "indigo")
     ].join("");
   }
 

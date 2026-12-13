@@ -1,0 +1,134 @@
+.site-header {
+  transition: transform 220ms ease;
+  transform-origin: top center;
+}
+
+.site-header.is-scrolled {
+  transform: scaleY(.97);
+  box-shadow: 0 8px 26px rgb(23 27 52 / 10%);
+}
+
+.site-header.is-scrolled .header-inner { min-height: 68px; }
+
+.button {
+  position: relative;
+  overflow: hidden;
+}
+
+.button::after {
+  position: absolute;
+  inset: 0;
+  transform: translateX(-140%) skewX(-18deg);
+  opacity: 0;
+  background: linear-gradient(105deg, transparent 34%, rgb(255 255 255 / 28%) 50%, transparent 66%);
+  content: "";
+  pointer-events: none;
+}
+
+.button:hover::after,
+.button:focus-visible::after { transform: translateX(140%) skewX(-18deg); opacity: 1; transition: transform 650ms ease, opacity 180ms ease; }
+.button:focus-visible { outline: 3px solid var(--landing-sky); outline-offset: 3px; }
+
+.feature-icon svg { transition: transform 260ms cubic-bezier(.22,1,.36,1); }
+.feature-card:hover .feature-icon svg { transform: rotate(-4deg) scale(1.08); }
+
+.pricing-card-featured { isolation: isolate; }
+.pricing-card-featured::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border: 1px solid transparent;
+  border-radius: inherit;
+  background: linear-gradient(var(--landing-white), var(--landing-white)) padding-box, linear-gradient(130deg, var(--landing-indigo), var(--landing-violet), var(--landing-sky)) border-box;
+  content: "";
+  pointer-events: none;
+  animation: growth-glow 4.5s ease-in-out infinite alternate;
+}
+
+.pricing-card-featured > :not(.popular-label) { position: relative; z-index: 1; }
+
+.js [data-reveal] {
+  transform: translateY(24px);
+  opacity: 0;
+  transition: transform 600ms cubic-bezier(.22,1,.36,1) var(--reveal-delay, 0ms), opacity 600ms cubic-bezier(.22,1,.36,1) var(--reveal-delay, 0ms);
+}
+
+.js [data-reveal].is-visible { transform: translateY(0); opacity: 1; }
+
+.js .hero-section [data-hero-step] {
+  transform: translateY(20px);
+  opacity: 0;
+  transition: transform 650ms cubic-bezier(.22,1,.36,1) var(--hero-delay, 0ms), opacity 650ms cubic-bezier(.22,1,.36,1) var(--hero-delay, 0ms);
+}
+
+.js .hero-section [data-hero-step="image"] { transform: translateX(22px); }
+.js .hero-section.hero-ready [data-hero-step] { transform: translate(0); opacity: 1; }
+
+.hero-image.is-floating,
+.hero-store-panel.is-floating { animation: gentle-float 6s ease-in-out infinite alternate; }
+
+.js .preview-chart-line {
+  stroke-dasharray: var(--chart-length, 1000);
+  stroke-dashoffset: var(--chart-length, 1000);
+  transition: stroke-dashoffset 1400ms cubic-bezier(.22,1,.36,1);
+}
+
+.js .preview-frame.is-visible .preview-chart-line { stroke-dashoffset: 0; }
+.js .preview-side-link {
+  transform: translateX(-8px);
+  opacity: 0;
+  transition: transform 420ms cubic-bezier(.22,1,.36,1) var(--reveal-delay, 0ms), opacity 420ms ease var(--reveal-delay, 0ms);
+}
+.js .preview-frame.is-visible .preview-side-link { transform: translateX(0); opacity: 1; }
+
+.js .process-number {
+  transform: scale(.75);
+  opacity: 0;
+  transition: transform 430ms cubic-bezier(.22,1,.36,1) var(--reveal-delay, 0ms), opacity 430ms ease var(--reveal-delay, 0ms);
+}
+.js .process-card.is-visible .process-number { transform: scale(1); opacity: 1; }
+
+@keyframes gentle-float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-8px); }
+}
+
+@keyframes hero-glow-drift {
+  from { transform: translate(-12px, 8px) scale(.96); }
+  to { transform: translate(18px, -12px) scale(1.04); }
+}
+
+@keyframes growth-glow {
+  from { opacity: .48; }
+  to { opacity: .95; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+
+  .js [data-reveal],
+  .js .hero-section [data-hero-step],
+  .js .preview-side-link,
+  .js .process-number {
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+
+  .js .preview-chart-line { stroke-dashoffset: 0 !important; }
+  .announcement-ticker {
+    height: auto;
+    min-height: 48px;
+    overflow: visible;
+  }
+  .announcement-track { width: 100%; flex-wrap: wrap; animation: none !important; }
+  .announcement-group { width: 100%; height: auto; flex: 0 0 100%; flex-wrap: wrap; gap: 8px 24px; padding-block: 8px; }
+  .announcement-group[aria-hidden="true"] { display: none; }
+}

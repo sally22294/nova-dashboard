@@ -323,10 +323,10 @@ function renderMetric(label, value, note, iconName, tone) {
 
 function renderMetrics(report) {
   return [
-    renderMetric("Total revenue", formatMoney(report.revenueCents), "Paid orders only", "revenue", "sage"),
-    renderMetric("Total orders", formatNumber(report.totalOrders), "Includes cancelled orders", "orders", "clay"),
-    renderMetric("Average order value", formatMoney(report.averageOrderValueCents), "Paid orders only", "average", "sage"),
-    renderMetric("Units sold", formatNumber(report.unitsSold), "From paid orders", "units", "clay")
+    renderMetric("Total revenue", formatMoney(report.revenueCents), "Paid orders only", "revenue", "indigo"),
+    renderMetric("Total orders", formatNumber(report.totalOrders), "Includes cancelled orders", "orders", "violet"),
+    renderMetric("Average order value", formatMoney(report.averageOrderValueCents), "Paid orders only", "average", "indigo"),
+    renderMetric("Units sold", formatNumber(report.unitsSold), "From paid orders", "units", "violet")
   ].join("");
 }
 
@@ -369,7 +369,7 @@ function renderRevenueChart(report) {
     </circle>`).join("");
 
   return `<svg class="analytics-chart" viewBox="0 0 730 250" role="img" aria-label="Revenue trend for ${escapeHTML(report.rangeLabel)}">
-    <defs><linearGradient id="analyticsRevenueFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#b9cbb9" stop-opacity=".5"/><stop offset="100%" stop-color="#b9cbb9" stop-opacity="0"/></linearGradient></defs>
+    <defs><linearGradient id="analyticsRevenueFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="var(--landing-indigo)" stop-opacity=".24"/><stop offset="100%" stop-color="var(--landing-lavender)" stop-opacity=".04"/></linearGradient></defs>
     ${tickLines}
     <polygon class="analytics-chart-area" points="${area}"/>
     <polyline class="analytics-chart-line" points="${line}"/>

@@ -335,10 +335,10 @@ export function initOrders(
       : 0;
 
     stats.innerHTML = [
-      `<article class="product-stat-card"><div class="product-stat-heading"><span>Total orders</span><span class="product-stat-mark product-stat-mark--forest" aria-hidden="true"></span></div><strong>${formatNumber(orders.length)}</strong><small>Including cancelled orders</small></article>`,
-      `<article class="product-stat-card"><div class="product-stat-heading"><span>Paid revenue</span><span class="product-stat-mark product-stat-mark--sage" aria-hidden="true"></span></div><strong>${formatCurrency(fromCents(paidRevenue))}</strong><small>Paid, excluding cancelled and refunded</small></article>`,
+      `<article class="product-stat-card"><div class="product-stat-heading"><span>Total orders</span><span class="product-stat-mark product-stat-mark--navy" aria-hidden="true"></span></div><strong>${formatNumber(orders.length)}</strong><small>Including cancelled orders</small></article>`,
+      `<article class="product-stat-card"><div class="product-stat-heading"><span>Paid revenue</span><span class="product-stat-mark product-stat-mark--indigo" aria-hidden="true"></span></div><strong>${formatCurrency(fromCents(paidRevenue))}</strong><small>Paid, excluding cancelled and refunded</small></article>`,
       `<article class="product-stat-card"><div class="product-stat-heading"><span>Pending orders</span><span class="product-stat-mark product-stat-mark--amber" aria-hidden="true"></span></div><strong>${formatNumber(pending)}</strong><small>Awaiting fulfillment</small></article>`,
-      `<article class="product-stat-card"><div class="product-stat-heading"><span>Average order value</span><span class="product-stat-mark product-stat-mark--clay" aria-hidden="true"></span></div><strong>${formatCurrency(average)}</strong><small>Excludes cancelled and refunded</small></article>`
+      `<article class="product-stat-card"><div class="product-stat-heading"><span>Average order value</span><span class="product-stat-mark product-stat-mark--violet" aria-hidden="true"></span></div><strong>${formatCurrency(average)}</strong><small>Excludes cancelled and refunded</small></article>`
     ].join("");
   }
 

@@ -134,7 +134,17 @@
   .chart-frame { padding: 10px 8px 5px 2px; }
   .chart-footer { padding-right: 14px; padding-left: 14px; }
   .orders-table { min-width: 560px; }
-  .sidebar-scrim:not([hidden]) { position: fixed; z-index: 40; inset: 0; display: block; background: rgb(23 31 26 / 45%); }
+  .sidebar-scrim:not([hidden]) { position: fixed; z-index: 40; inset: 0; display: block; background: rgb(23 27 52 / 45%); }
+}
+
+@media (max-width: 680px) {
+  .plan-popover { right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); left: 12px; width: auto; max-height: min(72dvh, 560px); padding: 18px; border-radius: 18px; transform: translateY(14px); }
+  .plan-popover.is-open { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plan-popover, .plan-view-all { transition: none; }
+  .plan-popover, .plan-popover.is-open, .plan-view-all:hover { transform: none; }
 }
 
 @media (max-width: 380px) {

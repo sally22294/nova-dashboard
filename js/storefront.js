@@ -23,6 +23,7 @@ const demoProducts = [
 
 const main = document.querySelector("#storefrontMain");
 const cartCount = document.querySelector("#storefrontCartCount");
+const addedButtonTimers = new WeakMap();
 const params = new URLSearchParams(window.location.search);
 const storeSlug = params.get("store") || "sports-pace";
 const isDemo = storeSlug === "sports-pace";
@@ -54,6 +55,52 @@ document.querySelector("#storefrontBrandName").textContent = storeName;
 document.querySelector("#storefrontFooterName").textContent = storeName;
 document.querySelector("#storefrontBrand").dataset.storeId = storeId;
 const storefrontBrandMark = document.querySelector("#storefrontBrandMark");
+
+function initStorefrontMenu() {
+  const toggle = document.querySelector(".storefront-menu-toggle");
+  const menu = document.querySelector("#storefrontMenu");
+  if (!toggle || !menu) return;
+
+  function closeMenu(returnFocus = false) {
+    menu.classList.remove("is-open");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open store menu");
+    if (returnFocus) toggle.focus();
+  }
+
+  toggle.addEventListener("click", () => {
+    const isOpen = toggle.getAttribute("aria-expanded") === "true";
+    if (isOpen) {
+      closeMenu();
+      return;
+    }
+    menu.classList.add("is-open");
+    toggle.setAttribute("aria-expanded", "true");
+    toggle.setAttribute("aria-label", "Close store menu");
+    menu.querySelector("a")?.focus({ preventScroll: true });
+  });
+
+  menu.addEventListener("click", (event) => {
+    if (event.target.closest("a")) closeMenu();
+  });
+
+  document.addEventListener("click", (event) => {
+    if (toggle.getAttribute("aria-expanded") !== "true") return;
+    if (!toggle.contains(event.target) && !menu.contains(event.target)) closeMenu();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+      closeMenu(true);
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 640) closeMenu();
+  });
+}
+
+initStorefrontMenu();
 
 function updateStoreAppearance(appearance) {
   if (isDemo) return;
@@ -87,6 +134,24 @@ function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, (character) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   })[character]);
+}
+
+function categoryIcon(category) {
+  const shirt = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23Z"/></svg>';
+  const gem = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10H3m7.5-5L9 10l3 10 3-10-1.5-5M3.53 10.59l7.73 8.58a1 1 0 0 0 1.49 0l7.72-8.58a1 1 0 0 0 .08-1.24l-3.55-4.92A1 1 0 0 0 16.2 4H7.8a1 1 0 0 0-.82.43l-3.55 4.92a1 1 0 0 0 .1 1.24Z"/></svg>';
+  const sparkles = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.8 7.2L22 13l-7.2 2.8L12 23l-2.8-7.2L2 13l7.2-2.8L12 3Z"/><path d="m5 2-1 3-3 1 3 1 1 3 1-3 3-1-3-1-1-3Zm14 0-1.2 3.8L14 7l3.8 1.2L19 12l1.2-3.8L24 7l-3.8-1.2L19 2Z"/></svg>';
+  const icons = {
+    footwear: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9.77 4.81v10.53L12 22.22l-9.77-4.88V6.81L12 2Z"/><path d="m2.5 6.8 9.5 4.7 9.5-4.7M12 11.5v10.4"/></svg>',
+    jewelry: gem,
+    generic: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9.77 4.81v10.53L12 22.22l-9.77-4.88V6.81L12 2Z"/><path d="m2.5 6.8 9.5 4.7 9.5-4.7M12 11.5v10.4"/></svg>'
+  };
+  if (/beauty|skin|wellness/i.test(category)) return sparkles;
+  if (/footwear|shoe/i.test(category)) return icons.footwear;
+  if (/jewel/i.test(category)) return icons.jewelry;
+  if (/accessor|bag/i.test(category)) return icons.generic;
+  if (/t-shirt|shirt|short|hoodie|legging|apparel|clothing/i.test(category)) return shirt;
+  if (/home|lifestyle/i.test(category)) return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11V8a2 2 0 0 1 2-2h3a4 4 0 0 1 4 4v5"/><path d="M21 11V8a2 2 0 0 0-2-2h-3a4 4 0 0 0-4 4v5"/><path d="M3 13h18v5H3zM5 18v2m14-2v2"/></svg>';
+  return icons.generic;
 }
 
 function bindDemoImageFallbacks(root) {
@@ -197,20 +262,23 @@ function cartItems() {
 
 function renderProductCard(product, withDemoActions = false) {
   const unavailable = product.quantity <= 0;
+  const lowStock = !unavailable && isDemo && product.quantity <= (product.lowStockThreshold || 5);
+  const stockLabel = unavailable ? "Out of stock" : lowStock ? "Low stock" : isDemo ? "In stock" : `${product.quantity} available`;
+  const stockClass = unavailable ? "out" : lowStock ? "low" : "in";
   const options = defaultProductOptions(product);
-  return `<article class="store-product-card${isDemo ? " store-product-card--demo" : ""}">
+  return `<article class="store-product-card${isDemo ? " store-product-card--demo" : ""}" data-reveal>
     <a href="#product/${encodeURIComponent(product.id)}" aria-label="View ${escapeHTML(product.name)}">
-      ${product.image ? `<img${isDemo ? ' data-demo-image' : ""} src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" loading="lazy">` : `<div style="height:240px;background:#eef0f4"></div>`}
+      ${product.image ? `<img${isDemo ? ' data-demo-image' : ""} src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" loading="lazy">` : `<div class="store-product-placeholder" aria-hidden="true"></div>`}
     </a>
     <div class="store-product-card-copy">
       <span class="store-product-category">${escapeHTML(product.category)}</span>
       <h3><a href="#product/${encodeURIComponent(product.id)}">${escapeHTML(product.name)}</a></h3>
       <p>${escapeHTML(product.description || "")}</p>
-      <div class="store-product-footer"><strong class="store-product-price">${formatMoney(product.price)}</strong><span class="store-stock">${unavailable ? "Out of stock" : isDemo ? `${product.availabilityStatus || "In stock"} · ${product.quantity} available` : `${product.quantity} available`}</span></div>
+      <div class="store-product-footer"><strong class="store-product-price">${formatMoney(product.price)}</strong><span class="store-stock-pill stock-pill--${stockClass}">${stockLabel}</span></div>
       ${withDemoActions ? `<div class="store-product-card-actions">
-        <small class="store-product-card-quick-variant">Quick add: ${escapeHTML([options.size, options.color].filter(Boolean).join(" · "))}</small>
-        <a class="store-button store-button-secondary" href="#product/${encodeURIComponent(product.id)}">View Product</a>
-        <button class="store-button" type="button" data-demo-add="${escapeHTML(product.id)}" title="Quick add ${escapeHTML(options.size ? `${options.size} · ` : "")}${escapeHTML(options.color)}"${unavailable ? " disabled" : ""}>Add to Cart</button>
+        <div class="store-product-card-quick-variant"><small>Quick add</small>${options.size ? `<span class="store-variant-chip is-selected">${escapeHTML(options.size)}</span>` : ""}${options.color ? `<span class="store-variant-chip is-selected">${escapeHTML(options.color)}</span>` : ""}</div>
+        <a class="store-button store-button-secondary" href="#product/${encodeURIComponent(product.id)}">View<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+        <button class="store-button" type="button" data-demo-add="${escapeHTML(product.id)}" title="Quick add ${escapeHTML(options.size ? `${options.size} · ` : "")}${escapeHTML(options.color)}"${unavailable ? " disabled" : ""}>Add to cart<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg></button>
       </div>` : ""}
     </div>
   </article>`;
@@ -224,7 +292,7 @@ function renderPreviewProduct(product) {
   const category = product?.category || "Product preview";
   const description = product?.description || "Add a product in Nova to show it in your storefront.";
   const price = product ? formatMoney(product.price) : "Set price in Products";
-  return `<article class="store-product-card store-preview-product">
+  return `<article class="store-product-card store-preview-product" data-reveal>
     ${image}
     <div class="store-product-card-copy">
       <span class="store-product-category">${escapeHTML(category)}</span>
@@ -241,7 +309,14 @@ function bindDemoProductActions(root, products) {
   root.querySelectorAll("[data-demo-add]").forEach((button) => button.addEventListener("click", () => {
     const product = products.find((candidate) => candidate.id === button.dataset.demoAdd);
     if (product && addProductToCart(product, 1, defaultProductOptions(product))) {
-      button.textContent = "Added to Cart";
+      if (!button.dataset.defaultContent) button.dataset.defaultContent = button.innerHTML;
+      button.innerHTML = 'Added<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>';
+      button.classList.add("is-added");
+      window.clearTimeout(addedButtonTimers.get(button));
+      addedButtonTimers.set(button, window.setTimeout(() => {
+        button.innerHTML = button.dataset.defaultContent;
+        button.classList.remove("is-added");
+      }, 1200));
     }
   }));
 }
@@ -252,24 +327,24 @@ function renderHome() {
   const featured = products.filter((product) => product.quantity > 0).slice(0, 4);
   main.innerHTML = `<section class="store-hero">
     <div class="storefront-container store-hero-grid">
-      <div class="store-hero-copy">
+      <div class="store-hero-copy" data-reveal>
         <span class="store-eyebrow">${isDemo ? "PACE Sportswear · Training collection" : "Official store"}</span>
         <h1>${isDemo ? "Gear up for every goal." : "Move better. Wear better."}</h1>
         <p>${isDemo ? "Performance apparel, footwear, and training essentials made to move with you, in and out of the gym." : `Discover ${escapeHTML(storeName)}'s curated product collection made for active everyday life.`}</p>
-        <div class="store-hero-actions"><a class="store-button" href="#shop">${isDemo ? "Shop Now" : "Shop collection"}</a><a class="store-button store-button-secondary" href="#cart">View cart</a></div>
+        <div class="store-hero-actions"><a class="store-button" href="#shop">${isDemo ? "Shop Now" : "Shop collection"}<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8m-4-4 4 4-4 4"/></svg></a><a class="store-button store-button-secondary" href="#cart">View cart</a></div>
       </div>
-      <div class="store-hero-image"><img${isDemo ? ' data-demo-image' : ""} src="${isDemo ? "https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=1200&q=88" : "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=88"}" alt="${escapeHTML(storeName)} collection"></div>
+      <div class="store-hero-image" data-reveal><img${isDemo ? ' data-demo-image' : ""} src="${isDemo ? "https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=1200&q=88" : "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=88"}" alt="${escapeHTML(storeName)} collection"></div>
     </div>
   </section>
   <section class="store-section"><div class="storefront-container">
-    <div class="store-section-heading"><div><span class="store-eyebrow">Featured products</span><h2>${isDemo ? "Ready for your next session" : "Built for the next move"}</h2></div><a class="store-button store-button-secondary" href="#shop">Browse shop</a></div>
+    <div class="store-section-heading" data-reveal><div><span class="store-eyebrow">Featured products</span><h2>${isDemo ? "Ready for your next session" : "Built for the next move"}</h2></div><a class="store-button store-button-secondary" href="#shop">Browse shop</a></div>
     ${featured.length
       ? `<div class="store-product-grid">${isPreview ? renderPreviewProduct(featured[0]) : featured.map((product) => renderProductCard(product, isDemo)).join("")}</div>`
       : isPreview
         ? `<div class="store-product-grid">${renderPreviewProduct(products[0])}</div>`
         : `<div class="empty-store">This store is ready for products. Browse again when the owner adds its catalog.</div>`}
     ${isDemo
-      ? `<div class="store-category-section"><div class="store-section-heading"><div><span class="store-eyebrow">Find your fit</span><h2>Shop by category</h2></div></div><div class="store-category-grid">${categories.map((category) => `<a class="store-category-card" href="#shop/${encodeURIComponent(category)}"><span>${products.filter((product) => product.category === category).length} styles</span><strong>${escapeHTML(category)}</strong><span>Explore collection →</span></a>`).join("")}</div></div>`
+      ? `<div class="store-category-section"><div class="store-section-heading" data-reveal><div><span class="store-eyebrow">Find your fit</span><h2>Shop by category</h2></div></div><div class="store-category-grid">${categories.map((category) => { const count = products.filter((product) => product.category === category).length; return `<a class="store-category-card" href="#shop/${encodeURIComponent(category)}" data-reveal><span class="store-category-icon" aria-hidden="true">${categoryIcon(category)}</span><strong>${escapeHTML(category)}</strong><span class="store-category-count">${count} ${count === 1 ? "style" : "styles"}</span><span class="store-category-link">Explore collection<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>`; }).join("")}</div></div>`
       : categories.length
         ? `<div class="store-promo"><h2>Explore ${escapeHTML(categories.join(" · "))}</h2><p>Find equipment and apparel for training, recovery, and everyday movement.</p></div>`
         : ""}
@@ -281,8 +356,8 @@ function renderHome() {
 function renderShop(initialCategory = "All") {
   const products = getProducts();
   main.innerHTML = `<section class="store-section"><div class="storefront-container">
-    <div class="store-section-heading"><div><span class="store-eyebrow">${isDemo ? "PACE Sportswear" : "Shop"}</span><h2>${isDemo ? `All ${products.length} products` : "All products"}</h2><p>Browse the complete collection.</p></div></div>
-    <div class="shop-toolbar"><input id="storeSearch" type="search" placeholder="Search products" aria-label="Search products"><select id="storeCategory" aria-label="Filter category"></select></div>
+    <div class="store-section-heading" data-reveal><div><span class="store-eyebrow">${isDemo ? "PACE Sportswear" : "Shop"}</span><h2>${isDemo ? `All ${products.length} products` : "All products"}</h2><p>Browse the complete collection.</p></div></div>
+    <div class="shop-toolbar" data-reveal><input id="storeSearch" type="search" placeholder="Search products" aria-label="Search products"><select id="storeCategory" aria-label="Filter category"></select></div>
     <div class="category-pills" id="storeCategoryPills"></div>
     <div class="store-product-grid" id="storeProductGrid"></div>
   </div></section>`;
@@ -303,7 +378,7 @@ function renderShop(initialCategory = "All") {
       (!term || `${product.name} ${product.description} ${product.category}`.toLowerCase().includes(term))
       && (category === "All" || product.category === category)
     ));
-    grid.innerHTML = filtered.length ? filtered.map((product) => renderProductCard(product, isDemo)).join("") : `<div class="empty-store">No products match this search.</div>`;
+    grid.innerHTML = filtered.length ? filtered.map((product) => renderProductCard(product, isDemo)).join("") : `<div class="empty-store" data-reveal>No products match this search.</div>`;
     bindDemoImageFallbacks(grid);
     bindDemoProductActions(grid, filtered);
   }
@@ -340,21 +415,23 @@ function renderProduct(productId) {
       ...products.filter((item) => item.id !== product.id && item.category !== product.category)
     ].slice(0, 4)
     : [];
+  const detailStock = product.quantity <= 0 ? "Out of stock" : isDemo && product.quantity <= (product.lowStockThreshold || 5) ? "Low stock" : isDemo ? "In stock" : `${product.quantity} available`;
+  const detailStockClass = product.quantity <= 0 ? "out" : isDemo && product.quantity <= (product.lowStockThreshold || 5) ? "low" : "in";
   main.innerHTML = `<section class="store-section"><div class="storefront-container product-detail-layout">
-    <div class="product-gallery">${product.image ? `<img${isDemo ? ' data-demo-image' : ""} src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}">` : `<div style="height:520px;background:#eef0f4"></div>`}</div>
-    <div class="product-detail-copy">
+    <div class="product-gallery" data-reveal>${product.image ? `<img${isDemo ? ' data-demo-image' : ""} src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}">` : `<div class="product-detail-placeholder" aria-hidden="true"></div>`}</div>
+    <div class="product-detail-copy" data-reveal>
       <span class="store-eyebrow">${escapeHTML(product.category)}</span>
       <h1>${escapeHTML(product.name)}</h1>
       <p class="product-detail-description">${escapeHTML(product.description || "A quality product from this store.")}</p>
       <div class="product-detail-price">${formatMoney(product.price)}</div>
-      <p class="store-stock">${product.quantity > 0 ? isDemo ? `${product.availabilityStatus || "In stock"} · ${product.quantity} available` : `${product.quantity} available` : "Out of stock"}</p>
+      <p class="store-stock-pill stock-pill--${detailStockClass}">${detailStock}</p>
       ${isDemo ? `<div class="product-option-grid">${renderProductOptions("detailSize", "Size", product.sizes)}${renderProductOptions("detailColor", "Color", product.colors)}</div><p class="checkout-error" id="productError" role="alert" hidden></p>` : ""}
       <div class="quantity-row"><div class="quantity-control"><button type="button" id="detailMinus" aria-label="Decrease quantity">−</button><input id="detailQuantity" type="number" min="1" max="${Math.max(product.quantity, 1)}" value="1" aria-label="Quantity"><button type="button" id="detailPlus" aria-label="Increase quantity">+</button></div></div>
       <button class="store-button" id="addToCart" type="button"${product.quantity <= 0 ? " disabled" : ""}>Add to cart</button>
     </div>
   </div></section>
   ${relatedProducts.length ? `<section class="store-section"><div class="storefront-container">
-    <div class="store-section-heading"><div><span class="store-eyebrow">More to explore</span><h2>Related Products</h2></div></div>
+    <div class="store-section-heading" data-reveal><div><span class="store-eyebrow">More to explore</span><h2>Related Products</h2></div></div>
     <div class="store-product-grid">${relatedProducts.map((item) => renderProductCard(item, true)).join("")}</div>
   </div></section>` : ""}`;
   bindDemoImageFallbacks(main);
@@ -395,10 +472,10 @@ function renderCart() {
   main.innerHTML = `<section class="store-section"><div class="storefront-container">
     <div class="store-section-heading"><div><span class="store-eyebrow">Shopping cart</span><h2>Your cart</h2></div><a class="store-button store-button-secondary" href="#shop">Continue shopping</a></div>
     ${items.length ? `<div class="cart-layout"><div class="cart-items">${items.map((item) => `<article class="cart-item">
-      ${item.product.image ? `<img${isDemo ? ' data-demo-image' : ""} src="${escapeHTML(item.product.image)}" alt="${escapeHTML(item.product.name)}">` : `<div style="width:100px;height:110px;background:#eef0f4"></div>`}
+      ${item.product.image ? `<img${isDemo ? ' data-demo-image' : ""} src="${escapeHTML(item.product.image)}" alt="${escapeHTML(item.product.name)}">` : `<div class="store-image-fallback" aria-hidden="true"></div>`}
       <div><h3>${escapeHTML(item.product.name)}</h3>${item.size || item.color ? `<span class="cart-item-variant">${[item.size && `Size: ${item.size}`, item.color && `Color: ${item.color}`].filter(Boolean).map(escapeHTML).join(" · ")}</span>` : ""}<span class="cart-item-price">${formatMoney(item.product.price)} each</span></div>
       <div class="cart-item-actions"><div class="quantity-control"><button type="button" data-cart-minus="${escapeHTML(cartItemKey(item))}" aria-label="Decrease ${escapeHTML(item.product.name)}">−</button><input type="number" value="${item.quantity}" min="1" max="${item.product.quantity}" aria-label="Quantity for ${escapeHTML(item.product.name)}" data-cart-input="${escapeHTML(cartItemKey(item))}"><button type="button" data-cart-plus="${escapeHTML(cartItemKey(item))}" aria-label="Increase ${escapeHTML(item.product.name)}">+</button></div><button class="store-button store-button-danger" type="button" data-cart-remove="${escapeHTML(cartItemKey(item))}">Remove</button></div>
-    </article>`).join("")}</div><aside class="cart-summary"><div class="cart-summary-row"><span>Subtotal</span><strong>${formatMoney(subtotal)}</strong></div><div class="cart-summary-row"><span>Payment</span><strong>Cash on Delivery</strong></div><div class="cart-summary-row cart-summary-total"><span>Total</span><strong>${formatMoney(subtotal)}</strong></div><a class="store-button" style="width:100%;margin-top:14px" href="#checkout">Proceed to checkout</a></aside></div>`
+    </article>`).join("")}</div><aside class="cart-summary"><div class="cart-summary-row"><span>Subtotal</span><strong>${formatMoney(subtotal)}</strong></div><div class="cart-summary-row"><span>Payment</span><strong>Cash on Delivery</strong></div><div class="cart-summary-row cart-summary-total"><span>Total</span><strong>${formatMoney(subtotal)}</strong></div><a class="store-button cart-checkout-button" href="#checkout">Proceed to checkout</a></aside></div>`
       : `<div class="empty-store"><h2>Your cart is empty</h2><a class="store-button" href="#shop">Browse products</a></div>`}
   </div></section>`;
   bindDemoImageFallbacks(main);

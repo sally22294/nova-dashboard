@@ -67,13 +67,21 @@ function readSelectedPlan() {
   }
 }
 
-function renderPopoverPlan(plan) {
-  return `<span class="plan-popover-heading">
-      <strong>${plan.name}</strong>
-      <span class="plan-demo-badge">Demo Plan</span>
-    </span>
-    <strong class="plan-popover-price">${formatPrice(plan.price)}</strong>
-    <p>${escapeHTML(plan.description)}</p>
+function renderPopoverPlan(plan, storeName) {
+  const initial = storeName.trim().charAt(0).toUpperCase() || "S";
+  return `<div class="plan-popover-store">
+      <span class="store-avatar" aria-hidden="true">${escapeHTML(initial)}</span>
+      <span><strong>${escapeHTML(storeName)}</strong><small>Store workspace</small></span>
+    </div>
+    <div class="plan-popover-demo"><span class="status-pulse" aria-hidden="true"></span><span>Demo Store</span></div>
+    <section class="plan-popover-plan" aria-label="Current plan">
+      <span class="plan-popover-heading">
+        <strong>${plan.name}</strong>
+        <span class="plan-demo-badge">Demo</span>
+      </span>
+      <strong class="plan-popover-price">${formatPrice(plan.price)}</strong>
+      <p>${escapeHTML(plan.description)}</p>
+    </section>
     <button class="plan-view-all" id="viewAllPlans" type="button">View all plans</button>`;
 }
 
@@ -93,6 +101,7 @@ export function initPlanSelector({ toggle, popover, dialog, onNotice }) {
   const cards = dialog.querySelector("#planCards");
   const closeButton = dialog.querySelector("#closePlanDialog");
   let selectedPlanId = readSelectedPlan();
+  let popoverCloseTimer = 0;
 
   function getSelectedPlan() {
     return plans.find((plan) => plan.id === selectedPlanId);
@@ -101,7 +110,7 @@ export function initPlanSelector({ toggle, popover, dialog, onNotice }) {
   function updatePlanUI() {
     const selectedPlan = getSelectedPlan();
     toggle.querySelector("#currentPlanLabel").textContent = `${selectedPlan.name} · ${formatPrice(selectedPlan.price)}`;
-    popover.innerHTML = renderPopoverPlan(selectedPlan);
+    popover.innerHTML = renderPopoverPlan(selectedPlan, toggle.querySelector("#storeName").textContent);
     cards.querySelectorAll("[data-plan-card]").forEach((card) => {
       const isSelected = card.dataset.planCard === selectedPlanId;
       const button = card.querySelector("[data-select-plan]");
@@ -114,9 +123,47 @@ export function initPlanSelector({ toggle, popover, dialog, onNotice }) {
   }
 
   function closePopover(returnFocus = false) {
-    popover.hidden = true;
+    if (popover.hidden) return;
     toggle.setAttribute("aria-expanded", "false");
+    popover.classList.remove("is-open");
+    window.clearTimeout(popoverCloseTimer);
+    popoverCloseTimer = window.setTimeout(() => {
+      if (toggle.getAttribute("aria-expanded") !== "true") popover.hidden = true;
+    }, 180);
     if (returnFocus) toggle.focus();
+  }
+
+  function positionPopover() {
+    if (popover.hidden) return;
+    if (window.innerWidth <= 680) {
+      popover.style.removeProperty("width");
+      popover.style.removeProperty("left");
+      popover.style.removeProperty("top");
+      return;
+    }
+    const rect = toggle.getBoundingClientRect();
+    const width = Math.min(300, window.innerWidth - 24);
+    const left = Math.max(12, Math.min(rect.left, window.innerWidth - width - 12));
+    const height = popover.offsetHeight;
+    let top = rect.top - height - 8;
+    if (top < 12) top = Math.min(rect.bottom + 8, window.innerHeight - height - 12);
+    popover.style.width = `${width}px`;
+    popover.style.left = `${left}px`;
+    popover.style.top = `${Math.max(12, top)}px`;
+  }
+
+  function openPopover() {
+    window.clearTimeout(popoverCloseTimer);
+    popover.hidden = false;
+    toggle.setAttribute("aria-expanded", "true");
+    popover.style.removeProperty("width");
+    popover.style.removeProperty("left");
+    popover.style.removeProperty("top");
+    positionPopover();
+    window.requestAnimationFrame(() => {
+      popover.classList.add("is-open");
+      popover.querySelector("a, button")?.focus({ preventScroll: true });
+    });
   }
 
   function closeDialog(returnFocus = true) {
@@ -129,16 +176,20 @@ export function initPlanSelector({ toggle, popover, dialog, onNotice }) {
 
   toggle.addEventListener("click", () => {
     const isOpen = toggle.getAttribute("aria-expanded") === "true";
-    toggle.setAttribute("aria-expanded", String(!isOpen));
-    popover.hidden = isOpen;
+    if (isOpen) closePopover();
+    else openPopover();
   });
 
   popover.addEventListener("click", (event) => {
-    if (event.target.closest("#viewAllPlans")) {
+    const action = event.target.closest("a, button");
+    if (!action) return;
+    if (action.id === "viewAllPlans") {
       closePopover();
       dialog.showModal();
       closeButton.focus();
+      return;
     }
+    closePopover();
   });
 
   cards.addEventListener("click", (event) => {
@@ -170,7 +221,7 @@ export function initPlanSelector({ toggle, popover, dialog, onNotice }) {
   dialog.addEventListener("close", () => toggle.focus());
 
   document.addEventListener("click", (event) => {
-    if (!event.target.closest(".plan-selector-wrap")) closePopover();
+    if (!toggle.contains(event.target) && !popover.contains(event.target)) closePopover();
   });
 
   document.addEventListener("keydown", (event) => {
@@ -184,4 +235,9 @@ export function initPlanSelector({ toggle, popover, dialog, onNotice }) {
       closePopover(true);
     }
   });
+
+  window.addEventListener("resize", positionPopover);
+  document.addEventListener("scroll", positionPopover, { capture: true, passive: true });
+
+  document.body.appendChild(popover);
 }
