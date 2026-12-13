@@ -46,11 +46,12 @@ function validateProductList(products) {
   const skus = new Set();
   for (const product of products) {
     const sku = product.sku.trim().toLowerCase();
-    if (ids.has(product.id) || skus.has(sku)) {
+    const storeSku = `${product.storeId || "store_studio_sol"}\u0000${sku}`;
+    if (ids.has(product.id) || skus.has(storeSku)) {
       throw new Error("Product IDs and SKUs must be unique.");
     }
     ids.add(product.id);
-    skus.add(sku);
+    skus.add(storeSku);
   }
 }
 

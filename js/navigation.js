@@ -5,7 +5,10 @@ const pageHashes = {
   Inventory: "#inventory",
   Customers: "#customers",
   Analytics: "#analytics",
-  Settings: "#settings"
+  Settings: "#settings",
+  Subscription: "#subscription",
+  Appearance: "#appearance",
+  Onboarding: "#onboarding"
 };
 const hashPages = new Map(Object.entries(pageHashes).map(([page, hash]) => [hash, page]));
 

@@ -70,6 +70,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   display: flex;
   width: var(--sidebar-width);
   flex-direction: column;
+  overflow-y: auto;
   padding: 27px 17px 18px;
   color: #eef2ed;
   background: var(--forest);

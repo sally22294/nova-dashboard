@@ -1,3 +1,10 @@
 @import url("layout.css");
 @import url("components.css");
+@import url("store-appearance.css");
 @import url("responsive.css");
+
+/* Light Nova typography — preserve hierarchy through size and spacing. */
+body,
+body * {
+  font-weight: 400 !important;
+}

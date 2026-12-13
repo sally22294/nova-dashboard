@@ -11,9 +11,13 @@ import { createOrderRepository } from "./order-storage.js";
 import { initOrders } from "./orders.js";
 import { createProductRepository, getStockStatus } from "./product-storage.js";
 import { initProducts } from "./products.js";
-import { createSettingsRepository } from "./settings-storage.js";
+import { createSettingsRepositoryForStore } from "./settings-storage.js";
 import { formatNumber, setFormattingPreferences } from "./formatting.js";
 import { logout, requireRole } from "./auth.js";
+import { readStores } from "./store-registry.js";
+import { initSubscription } from "./subscriptions.js";
+import { initStoreAppearance } from "./store-appearance-page.js";
+import { initOnboarding } from "./onboarding.js";
 
 const currentSession = requireRole("store_owner");
 if (!currentSession) throw new Error("Store Owner authentication required.");
@@ -24,7 +28,7 @@ function createStoreScopedRepository(repository, storeId) {
   return new Proxy(repository, {
     get(target, property) {
       if (property === "getAll") {
-        return () => target.getAll().filter((record) => !record.storeId || record.storeId === storeId);
+        return () => target.getAll().filter((record) => record.storeId === storeId);
       }
       if (property === "save") {
         return (nextRecords) => {
@@ -34,6 +38,9 @@ function createStoreScopedRepository(repository, storeId) {
             ...nextRecords.map((record) => ({ ...record, storeId }))
           ]);
         };
+      }
+      if (property === "create") {
+        return (values) => target.create({ ...values, storeId });
       }
       const value = target[property];
       return typeof value === "function" ? value.bind(target) : value;
@@ -45,7 +52,17 @@ const productRepository = createStoreScopedRepository(createProductRepository(),
 const orderRepository = createStoreScopedRepository(createOrderRepository(), dashboardStoreId);
 const customerRepository = createStoreScopedRepository(createCustomerRepository(), dashboardStoreId);
 const movementRepository = createStoreScopedRepository(createInventoryMovementRepository(), dashboardStoreId);
-const settingsRepository = createSettingsRepository();
+const registeredStore = readStores().find((store) => store.id === dashboardStoreId)
+  || (dashboardStoreId === "store_studio_sol" ? {
+    id: dashboardStoreId,
+    slug: "studio-sol",
+    name: "Studio Sol",
+    ownerName: currentSession.displayName,
+    email: "storeowner@example.com",
+    isBuiltInDemo: true
+  } : null);
+const storeSettingsKey = `nova-store-settings-v1:${dashboardStoreId}`;
+const settingsRepository = createSettingsRepositoryForStore(storeSettingsKey, registeredStore?.name || "Studio Sol");
 const dashboardRoot = document.querySelector("#dashboardRoot");
 const pageTitle = document.querySelector("#pageTitle");
 const pageContext = document.querySelector("#pageContext");
@@ -94,7 +111,10 @@ function updatePageContext(page) {
     Inventory: "INVENTORY",
     Customers: "CUSTOMERS",
     Analytics: "ANALYTICS",
-    Settings: "SETTINGS"
+    Settings: "SETTINGS",
+    Subscription: "SUBSCRIPTION",
+    Appearance: "STORE APPEARANCE",
+    Onboarding: "GETTING STARTED"
   };
   const businessName = settingsRepository.getBusiness().name.trim().toLocaleUpperCase();
   pageContext.textContent = `${businessName} / ${pageSections[page] || "OVERVIEW"}`;
@@ -172,6 +192,18 @@ function navigateTo(page) {
       onSettingsSaved,
       () => window.location.reload()
     );
+    return;
+  }
+  if (page === "Subscription") {
+    disposeCurrentPage = initSubscription(dashboardRoot, dashboardStoreId);
+    return;
+  }
+  if (page === "Appearance") {
+    disposeCurrentPage = initStoreAppearance(dashboardRoot, dashboardStoreId, registeredStore);
+    return;
+  }
+  if (page === "Onboarding") {
+    disposeCurrentPage = initOnboarding(dashboardRoot, dashboardStoreId, registeredStore);
     return;
   }
   disposeCurrentPage = initDashboard(

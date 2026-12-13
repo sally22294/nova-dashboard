@@ -117,18 +117,18 @@ function getStorage() {
   }
 }
 
-function persistSettings(settings) {
+function persistSettings(settings, storageKey) {
   validateSettings(settings);
   const storage = getStorage();
   if (!storage) throw new Error("Browser storage is unavailable. Settings were not saved.");
   try {
-    storage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settings));
+    storage.setItem(storageKey, JSON.stringify(settings));
   } catch {
     throw new Error("Settings could not be saved to browser storage.");
   }
 }
 
-function readInitialSettings() {
+function readInitialSettings(storageKey, defaultName) {
   const storage = getStorage();
   if (!storage) {
     return {
@@ -139,7 +139,7 @@ function readInitialSettings() {
 
   let savedData;
   try {
-    savedData = storage.getItem(SETTINGS_STORAGE_KEY);
+    savedData = storage.getItem(storageKey);
   } catch {
     return {
       settings: cloneDefaults(),
@@ -149,8 +149,9 @@ function readInitialSettings() {
 
   if (savedData === null) {
     const settings = cloneDefaults();
+    settings.business.name = defaultName || settings.business.name;
     try {
-      storage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settings));
+      storage.setItem(storageKey, JSON.stringify(settings));
       return { settings, warning: "" };
     } catch {
       return {
@@ -238,15 +239,66 @@ export function getDefaultSettings() {
 }
 
 export function createSettingsRepository() {
-  const initialState = readInitialSettings();
+  return createSettingsRepositoryForStore(SETTINGS_STORAGE_KEY, "Studio Sol");
+}
+
+export function createSettingsRepositoryForStore(storageKey, defaultName) {
+  const initialState = readInitialSettings(storageKey, defaultName);
   let settings = initialState.settings;
   let warning = initialState.warning;
 
   function save(nextSettings) {
-    persistSettings(nextSettings);
+    persistSettings(nextSettings, storageKey);
     settings = cloneSettings(nextSettings);
     warning = "";
     return cloneSettings(settings);
+  }
+
+  function createStoreBackup() {
+    const storage = getStorage();
+    if (!storage) throw new Error("Browser storage is unavailable. No backup was created.");
+    const data = {};
+    businessDataEntries.forEach((entry) => {
+      try {
+        const value = JSON.parse(storage.getItem(entry.key) || "[]");
+        data[entry.name] = Array.isArray(value)
+          ? value.filter((record) => record.storeId === storageKey.split(":").pop())
+          : value;
+      } catch {
+        data[entry.name] = null;
+      }
+    });
+    data.settings = JSON.parse(storage.getItem(storageKey) || "null");
+    return {
+      format: "nova-dashboard-backup",
+      version: 1,
+      createdAt: new Date().toISOString(),
+      data
+    };
+  }
+
+  function resetStoreBusinessData() {
+    const storage = getStorage();
+    if (!storage) throw new Error("Browser storage is unavailable. Business data was not reset.");
+    const storeId = storageKey.split(":").pop();
+    const snapshots = [];
+    try {
+      businessDataEntries.forEach((entry) => {
+        const raw = storage.getItem(entry.key);
+        snapshots.push({ key: entry.key, value: raw });
+        if (raw === null) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          storage.setItem(entry.key, JSON.stringify(parsed.filter((record) => record.storeId !== storeId)));
+        }
+      });
+    } catch (error) {
+      snapshots.forEach(({ key, value }) => {
+        if (value === null) storage.removeItem(key);
+        else storage.setItem(key, value);
+      });
+      throw new Error(`Store data reset failed. Existing records were restored. ${error.message}`);
+    }
   }
 
   return {
@@ -286,7 +338,7 @@ export function createSettingsRepository() {
       nextSettings[section] = defaults[section];
       return save(nextSettings);
     },
-    createBackup,
-    resetBusinessData
+    createBackup: createStoreBackup,
+    resetBusinessData: resetStoreBusinessData
   };
 }

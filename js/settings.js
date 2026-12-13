@@ -139,7 +139,7 @@ export function initSettings(root, repository, onSettingsSaved = () => {}, onBus
 
       <article class="panel settings-card">
         <header class="settings-card-heading">
-          <div><h3>Appearance</h3><p>Adjust table spacing while keeping the Nova light theme consistent.</p></div>
+          <div><h3>Dashboard display</h3><p>Adjust table spacing while keeping the Nova light theme consistent.</p></div>
         </header>
         <form class="settings-form" id="appearanceForm">
           <div class="product-form-fields settings-fields">

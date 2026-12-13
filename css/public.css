@@ -5,6 +5,20 @@
   font-family: inherit;
 }
 
+.public-auth-actions { display: flex; gap: 8px; align-items: center; }
+.header-create { min-height: 42px; }
+.auth-dialog-shell #loginView form,
+.auth-dialog-shell #registrationView form { display: grid; gap: 16px; }
+.auth-dialog-shell #registrationView label { display: grid; gap: 7px; color: var(--landing-navy); font-size: 14px; }
+.auth-dialog-shell #registrationView input { min-height: 46px; padding: 0 12px; border: 1px solid rgb(30 41 59 / 14%); border-radius: 10px; font: inherit; }
+.auth-switch { border: 0; color: var(--landing-indigo); background: transparent; cursor: pointer; font-size: 14px; text-align: center; }
+
+.subscription-plan, .subscription-status { display: block; color: var(--landing-navy); font-size: 24px; }
+.subscription-dates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.subscription-dates div { padding: 12px; border: 1px solid var(--landing-line); border-radius: 10px; }
+.subscription-dates dt { color: var(--landing-muted); font-size: 13px; }
+.subscription-dates dd { margin: 4px 0 0; color: var(--landing-navy); font-size: 15px; }
+
 .login-text-button {
   padding: 0;
   color: var(--landing-indigo);

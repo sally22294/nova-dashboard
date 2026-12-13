@@ -1,12 +1,16 @@
 import { logout, requireRole } from "./auth.js";
 import { CONTACT_MESSAGES_KEY } from "./contact.js";
+import {
+  ADMIN_STORE_STATUS_KEY,
+  ADMIN_USER_STATUS_KEY,
+  readAccounts,
+  readStores
+} from "./store-registry.js";
 
 const session = requireRole("superadmin");
 if (!session) throw new Error("Super Admin authentication required.");
 document.querySelector("#adminSession").textContent = session.displayName;
 
-const STORE_STATUS_KEY = "nova-admin-store-status-v1";
-const USER_STATUS_KEY = "nova-admin-user-status-v1";
 const SUBSCRIPTION_STATUS_KEY = "nova-admin-subscription-status-v1";
 const PLATFORM_SETTINGS_KEY = "nova-admin-platform-settings-v1";
 const STORE_DATA = [
@@ -18,14 +22,26 @@ const STORE_DATA = [
 
 function readStatuses() {
   try {
-    return JSON.parse(window.localStorage.getItem(STORE_STATUS_KEY) || "{}");
+    return JSON.parse(window.localStorage.getItem(ADMIN_STORE_STATUS_KEY) || "{}");
   } catch {
     return {};
   }
 }
 function storesWithStatus() {
   const statuses = readStatuses();
-  return STORE_DATA.map((store) => ({ ...store, status: statuses[store.id] || store.status }));
+  const registered = readStores().map((store) => ({
+    id: store.id,
+    name: store.name,
+    owner: store.ownerName,
+    created: store.createdAt?.slice(0, 10),
+    status: store.status,
+    plan: store.plan || "Starter",
+    email: store.email,
+    trialExpires: store.trialExpires,
+    subscriptionStatus: store.subscriptionStatus
+  }));
+  const merged = [...STORE_DATA.filter((store) => store.id !== "store_studio_sol"), ...registered];
+  return merged.map((store) => ({ ...store, status: statuses[store.id] || store.status }));
 }
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
@@ -48,18 +64,16 @@ function renderOverview() {
   <section class="admin-panel"><h2>Subscription overview</h2><div class="admin-grid"><article class="admin-stat"><span>Starter</span><strong>2</strong></article><article class="admin-stat"><span>Growth</span><strong>1</strong></article><article class="admin-stat"><span>Pro</span><strong>1</strong></article></div></section>`;
 }
 function renderStores() {
-  const rows = storesWithStatus().map((store) => `<tr><td>${escapeHTML(store.name)}</td><td>${escapeHTML(store.owner)}</td><td>${escapeHTML(store.created)}</td><td><span class="admin-badge ${store.status.toLowerCase()}">${escapeHTML(store.status)}</span></td><td>${escapeHTML(store.plan)}</td><td><button class="admin-action" type="button" data-store-details="${store.id}">View</button> <button class="admin-action" type="button" data-store-status="${store.id}" data-next-status="${store.status === "Suspended" ? "Active" : "Suspended"}">${store.status === "Suspended" ? "Activate" : "Suspend"}</button></td></tr>`).join("");
-  return `<section class="admin-panel"><h2>Registered stores</h2><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Store</th><th>Owner</th><th>Created</th><th>Status</th><th>Plan</th><th>Actions</th></tr></thead><tbody>${rows}</tbody></table></div><div id="storeDetails"></div></section>`;
+  const rows = storesWithStatus().map((store) => `<tr><td>${escapeHTML(store.name)}</td><td>${escapeHTML(store.owner)}</td><td>${escapeHTML(store.created)}</td><td><span class="admin-badge ${store.status.toLowerCase()}">${escapeHTML(store.status)}</span></td><td>${escapeHTML(store.plan)}</td><td>${escapeHTML(store.trialExpires ? new Date(store.trialExpires).toLocaleDateString() : "Not registered")}</td><td>${escapeHTML(store.subscriptionStatus || "Trial")}</td><td><button class="admin-action" type="button" data-store-details="${store.id}">View</button> <button class="admin-action" type="button" data-store-status="${store.id}" data-next-status="${store.status === "Suspended" ? "Active" : "Suspended"}">${store.status === "Suspended" ? "Activate" : "Suspend"}</button></td></tr>`).join("");
+  return `<section class="admin-panel"><h2>Registered stores</h2><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Store</th><th>Owner</th><th>Created</th><th>Status</th><th>Plan</th><th>Trial expires</th><th>Subscription</th><th>Actions</th></tr></thead><tbody>${rows}</tbody></table></div><div id="storeDetails"></div></section>`;
 }
 function renderUsers() {
   let statuses = {};
-  try { statuses = JSON.parse(window.localStorage.getItem(USER_STATUS_KEY) || "{}"); } catch { statuses = {}; }
+  try { statuses = JSON.parse(window.localStorage.getItem(ADMIN_USER_STATUS_KEY) || "{}"); } catch { statuses = {}; }
   const users = [
     ["superadmin", "Super Admin", "Full platform access", "Active"],
     ["storeowner", "Store Owner", "Studio Sol", "Active"],
-    ["mina.cole", "Store Owner", "North & Home", "Pending"],
-    ["sam.rivera", "Store Owner", "Vega Style", "Active"],
-    ["nora.ellis", "Store Owner", "Olive Goods", "Suspended"]
+    ...readAccounts().map((account) => [account.username, "Store Owner", readStores().find((store) => store.id === account.storeId)?.name || "Registered store", "Active"])
   ];
   return `<section class="admin-panel"><h2>Platform users</h2><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Username</th><th>Role</th><th>Scope</th><th>Status</th><th>Access</th></tr></thead><tbody>${users.map((row) => {
     const status = row[0] === "superadmin" ? "Active" : (statuses[row[0]] || row[3]);
@@ -70,7 +84,10 @@ function renderUsers() {
 function renderSubscriptions() {
   let statuses = {};
   try { statuses = JSON.parse(window.localStorage.getItem(SUBSCRIPTION_STATUS_KEY) || "{}"); } catch { statuses = {}; }
-  const plans = [["Starter", "$0 demo", "2 stores"], ["Growth", "$19 demo", "1 store"], ["Pro", "$49 demo", "1 store"]];
+  const registered = readStores();
+  const plans = [["Starter", "Configured by platform", `${registered.filter((store) => (store.plan || "Starter") === "Starter").length + 1} stores`],
+    ["Growth", "Configured by platform", `${registered.filter((store) => store.plan === "Growth").length} stores`],
+    ["Pro", "Configured by platform", `${registered.filter((store) => store.plan === "Pro").length} stores`]];
   return `<section class="admin-panel"><h2>Subscription management</h2><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Plan</th><th>Reference price</th><th>Assigned stores</th><th>Status</th><th>Manage</th></tr></thead><tbody>${plans.map((row) => {
     const status = statuses[row[0]] || "Active";
     return `<tr>${row.map((value) => `<td>${escapeHTML(value)}</td>`).join("")}<td><span class="admin-badge">${escapeHTML(status)}</span></td><td><button class="admin-action" type="button" data-subscription-status="${escapeHTML(row[0])}" data-next-status="${status === "Paused" ? "Active" : "Paused"}">${status === "Paused" ? "Activate" : "Pause"}</button></td></tr>`;
@@ -129,15 +146,15 @@ document.querySelector("#adminContent").addEventListener("click", (event) => {
   if (button) {
     const statuses = readStatuses();
     statuses[button.dataset.storeStatus] = button.dataset.nextStatus;
-    window.localStorage.setItem(STORE_STATUS_KEY, JSON.stringify(statuses));
+    window.localStorage.setItem(ADMIN_STORE_STATUS_KEY, JSON.stringify(statuses));
     renderAdminPage("stores");
   }
   const userButton = event.target.closest("[data-user-status]");
   if (userButton) {
     let statuses = {};
-    try { statuses = JSON.parse(window.localStorage.getItem(USER_STATUS_KEY) || "{}"); } catch {}
+    try { statuses = JSON.parse(window.localStorage.getItem(ADMIN_USER_STATUS_KEY) || "{}"); } catch {}
     statuses[userButton.dataset.userStatus] = userButton.dataset.nextStatus;
-    window.localStorage.setItem(USER_STATUS_KEY, JSON.stringify(statuses));
+    window.localStorage.setItem(ADMIN_USER_STATUS_KEY, JSON.stringify(statuses));
     renderAdminPage("users");
   }
   const subscriptionButton = event.target.closest("[data-subscription-status]");
@@ -161,4 +178,5 @@ document.querySelector("#adminContent").addEventListener("submit", (event) => {
   document.querySelector("#adminSettingsStatus").textContent = "Platform settings saved for demo.";
 });
 document.querySelector("#adminLogout").addEventListener("click", logout);
+document.querySelector("#adminHome").addEventListener("click", () => window.location.assign("index.html"));
 renderAdminPage("overview");

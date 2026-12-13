@@ -83,6 +83,7 @@ export function isValidCustomerPhone(value) {
 function isCustomerRecord(customer) {
   if (!customer || typeof customer !== "object") return false;
   if (typeof customer.id !== "string" || !customer.id.trim()) return false;
+  if (customer.storeId !== undefined && (typeof customer.storeId !== "string" || !customer.storeId.trim())) return false;
   if (typeof customer.name !== "string" || !customer.name.trim() || customer.name.length > 100) return false;
   if (typeof customer.email !== "string" || customer.email.length > 160 || !isValidCustomerEmail(customer.email)) return false;
   if (typeof customer.phone !== "string" || customer.phone.length > 40 || !isValidCustomerPhone(customer.phone)) return false;
@@ -102,22 +103,26 @@ function validateCustomers(customers) {
   for (const customer of customers) {
     const email = normalizeCustomerEmail(customer.email);
     const phone = normalizeCustomerPhone(customer.phone);
-    if (ids.has(customer.id) || (email && emails.has(email)) || (phone && phones.has(phone))) {
+    const storeId = customer.storeId || "store_studio_sol";
+    const emailKey = `${storeId}\u0000${email}`;
+    const phoneKey = `${storeId}\u0000${phone}`;
+    if (ids.has(customer.id) || (email && emails.has(emailKey)) || (phone && phones.has(phoneKey))) {
       throw new Error("Customer IDs, email addresses, and phone numbers must be unique.");
     }
     ids.add(customer.id);
-    if (email) emails.add(email);
-    if (phone) phones.add(phone);
+    if (email) emails.add(emailKey);
+    if (phone) phones.add(phoneKey);
   }
 }
 
 export function findDuplicateCustomer(customers, candidate, excludeId = "") {
   const email = normalizeCustomerEmail(candidate.email);
   const phone = normalizeCustomerPhone(candidate.phone);
-  if (email && customers.some((customer) => customer.id !== excludeId && normalizeCustomerEmail(customer.email) === email)) {
+  const isSameStore = (customer) => !candidate.storeId || (customer.storeId || "store_studio_sol") === candidate.storeId;
+  if (email && customers.some((customer) => customer.id !== excludeId && isSameStore(customer) && normalizeCustomerEmail(customer.email) === email)) {
     return { field: "email", message: "A customer with this email address already exists." };
   }
-  if (phone && customers.some((customer) => customer.id !== excludeId && normalizeCustomerPhone(customer.phone) === phone)) {
+  if (phone && customers.some((customer) => customer.id !== excludeId && isSameStore(customer) && normalizeCustomerPhone(customer.phone) === phone)) {
     return { field: "phone", message: "A customer with this phone number already exists." };
   }
   return null;
@@ -230,12 +235,13 @@ export function createCustomerRepository() {
     },
     save,
     create(values) {
-      const duplicate = findDuplicateCustomer(customers, values);
+      const storeId = values.storeId || "store_studio_sol";
+      const duplicate = findDuplicateCustomer(customers, { ...values, storeId });
       if (duplicate) throw new Error(duplicate.message);
       const now = new Date().toISOString();
       const customer = {
         id: createCustomerId(),
-        storeId: "store_studio_sol",
+        storeId,
         name: values.name.trim(),
         email: values.email.trim(),
         phone: values.phone.trim(),
@@ -250,7 +256,7 @@ export function createCustomerRepository() {
     update(customerId, values) {
       const existing = customers.find((customer) => customer.id === customerId);
       if (!existing) throw new Error("This customer is no longer available.");
-      const duplicate = findDuplicateCustomer(customers, values, customerId);
+      const duplicate = findDuplicateCustomer(customers, { ...values, storeId: existing.storeId || "store_studio_sol" }, customerId);
       if (duplicate) throw new Error(duplicate.message);
       const updatedCustomer = {
         ...existing,

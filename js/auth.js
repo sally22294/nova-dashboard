@@ -1,3 +1,5 @@
+import { isStoreSuspended, isUserSuspended, readAccounts, registerStore } from "./store-registry.js";
+
 export const DEMO_SESSION_KEY = "nova-demo-session-v1";
 
 export const DEMO_ACCOUNTS = Object.freeze({
@@ -22,8 +24,10 @@ export function getCurrentSession() {
     const raw = window.localStorage.getItem(DEMO_SESSION_KEY);
     if (!raw) return null;
     const saved = JSON.parse(raw);
-    const account = Object.values(DEMO_ACCOUNTS).find((item) => item.username === saved?.username);
+    const account = [...Object.values(DEMO_ACCOUNTS), ...readAccounts()].find((item) => item.username === saved?.username);
     if (!account || saved.role !== account.role) return null;
+    if (isUserSuspended(account.username)
+      || (account.role === "store_owner" && isStoreSuspended(account.storeId))) return null;
     return {
       username: account.username,
       role: account.role,
@@ -37,10 +41,14 @@ export function getCurrentSession() {
 
 export function authenticate(username, password, role) {
   const normalizedUsername = String(username).trim();
-  const account = Object.values(DEMO_ACCOUNTS).find((item) => item.username === normalizedUsername);
+  const account = [...Object.values(DEMO_ACCOUNTS), ...readAccounts()].find((item) => item.username === normalizedUsername);
   if (!account) return { ok: false, message: "The username or password is incorrect." };
   if (account.password !== password) return { ok: false, message: "The username or password is incorrect." };
   if (account.role !== role) return { ok: false, message: "The selected role does not match this account." };
+  if (isUserSuspended(account.username)) return { ok: false, message: "This account is currently suspended." };
+  if (account.role === "store_owner" && isStoreSuspended(account.storeId)) {
+    return { ok: false, message: "This store is currently suspended." };
+  }
 
   const session = {
     username: account.username,
@@ -78,7 +86,9 @@ export function requireRole(requiredRoles) {
 function loginModalMarkup() {
   return `
     <dialog class="auth-dialog" id="authDialog" aria-labelledby="authDialogTitle">
-      <form class="auth-dialog-shell" id="authForm" novalidate>
+      <div class="auth-dialog-shell">
+      <div id="loginView">
+      <form id="authForm" novalidate>
         <header class="auth-dialog-header">
           <div>
             <span class="auth-eyebrow">Frontend demo authentication</span>
@@ -102,7 +112,27 @@ function loginModalMarkup() {
         </fieldset>
         <p class="auth-error" id="authError" role="alert" hidden></p>
         <button class="button button-primary auth-submit" type="submit">Login</button>
+        <button class="auth-switch" id="showRegistration" type="button">Create Account</button>
       </form>
+      </div>
+      <div id="registrationView" hidden>
+      <form id="registrationForm" novalidate>
+        <header class="auth-dialog-header">
+          <div><span class="auth-eyebrow">Store Owner registration</span><h2>Create your Nova account</h2></div>
+          <button class="auth-close" type="button" id="authCloseRegistration" aria-label="Close registration">×</button>
+        </header>
+        <label>Full name<input name="fullName" type="text" autocomplete="name" required></label>
+        <label>Store name<input name="storeName" type="text" autocomplete="organization" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Username<input name="username" type="text" autocomplete="username" required></label>
+        <label>Password<input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+        <label>Confirm password<input name="confirmPassword" type="password" autocomplete="new-password" required></label>
+        <p class="auth-error" id="registrationError" role="alert" hidden></p>
+        <button class="button button-primary auth-submit" type="submit">Create Store Account</button>
+        <button class="auth-switch" id="showLogin" type="button">Back to Login</button>
+      </form>
+      </div>
+      </div>
     </dialog>`;
 }
 
@@ -116,12 +146,24 @@ export function initLoginModal() {
   const password = document.querySelector("#authPassword");
   const passwordToggle = document.querySelector("#authPasswordToggle");
   const error = document.querySelector("#authError");
+  const loginView = document.querySelector("#loginView");
+  const registrationView = document.querySelector("#registrationView");
+  const registrationForm = document.querySelector("#registrationForm");
+  const registrationError = document.querySelector("#registrationError");
   let lastTrigger = null;
 
   function openDialog(trigger) {
     lastTrigger = trigger;
     form.reset();
+    registrationForm.reset();
     error.hidden = true;
+    registrationError.hidden = true;
+    loginView.hidden = false;
+    registrationView.hidden = true;
+    if (trigger?.dataset.createAccount !== undefined) {
+      loginView.hidden = true;
+      registrationView.hidden = false;
+    }
     dialog.showModal();
     window.setTimeout(() => document.querySelector("#authUsername").focus(), 0);
   }
@@ -136,6 +178,17 @@ export function initLoginModal() {
   });
 
   closeButton.addEventListener("click", closeDialog);
+  document.querySelector("#authCloseRegistration").addEventListener("click", closeDialog);
+  document.querySelector("#showRegistration").addEventListener("click", () => {
+    loginView.hidden = true;
+    registrationView.hidden = false;
+    registrationForm.elements.namedItem("fullName").focus();
+  });
+  document.querySelector("#showLogin").addEventListener("click", () => {
+    registrationView.hidden = true;
+    loginView.hidden = false;
+    document.querySelector("#authUsername").focus();
+  });
   dialog.addEventListener("cancel", (event) => {
     event.preventDefault();
     closeDialog();
@@ -169,5 +222,45 @@ export function initLoginModal() {
       return;
     }
     window.location.assign(result.session.role === "superadmin" ? "super-admin.html" : "dashboard.html");
+  });
+
+  registrationForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const values = Object.fromEntries(new FormData(registrationForm));
+    if (!values.fullName?.trim() || !values.storeName?.trim() || !values.email?.trim()
+      || !values.username?.trim() || !values.password) {
+      registrationError.textContent = "Complete every registration field.";
+      registrationError.hidden = false;
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) {
+      registrationError.textContent = "Enter a valid email address.";
+      registrationError.hidden = false;
+      return;
+    }
+    if (values.password.length < 8) {
+      registrationError.textContent = "Password must be at least 8 characters.";
+      registrationError.hidden = false;
+      return;
+    }
+    if (values.password !== values.confirmPassword) {
+      registrationError.textContent = "Password and confirmation do not match.";
+      registrationError.hidden = false;
+      return;
+    }
+    try {
+      const result = registerStore(values);
+      const session = {
+        username: result.account.username,
+        role: "store_owner",
+        displayName: result.account.displayName,
+        storeId: result.account.storeId
+      };
+      window.localStorage.setItem(DEMO_SESSION_KEY, JSON.stringify(session));
+      window.location.assign("dashboard.html#onboarding");
+    } catch (error) {
+      registrationError.textContent = error.message;
+      registrationError.hidden = false;
+    }
   });
 }
