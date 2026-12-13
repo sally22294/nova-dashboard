@@ -7,9 +7,14 @@
     <title>Nova Store</title>
     <link rel="stylesheet" href="css/tokens.css">
     <link rel="stylesheet" href="css/storefront.css">
+    <link rel="stylesheet" href="css/public.css">
     <link rel="stylesheet" href="css/motion.css">
     <script type="module" src="js/storefront.js"></script>
     <script type="module" src="js/landing-motion.js" defer></script>
+    <script type="module">
+      import { initLoginModal } from "./js/auth.js";
+      initLoginModal();
+    </script>
   </head>
   <body class="storefront-page">
     <header class="storefront-header">
@@ -19,9 +24,10 @@
           <span id="storefrontBrandName">Nova Store</span>
         </a>
         <nav class="storefront-nav-links" id="storefrontMenu" aria-label="Store navigation">
-          <a href="#home">Home</a>
+          <a href="#home" aria-current="page">Home</a>
           <a href="#shop">Shop</a>
           <a class="storefront-nova-link storefront-nova-link--mobile" href="index.html">Powered by Nova</a>
+          <button class="storefront-account-button storefront-account-button--menu" type="button" data-login-open data-create-account>Create Account</button>
         </nav>
         <div class="storefront-nav-actions">
           <a class="storefront-cart-button" href="#cart" aria-label="Cart">
@@ -33,6 +39,8 @@
             </svg>
             <span id="storefrontCartCount">0</span>
           </a>
+          <button class="storefront-account-button storefront-account-button--create" type="button" data-login-open data-create-account>Create Account</button>
+          <button class="storefront-account-button storefront-account-button--login" type="button" data-login-open>Login</button>
           <a class="storefront-nova-link storefront-nova-link--desktop" href="index.html">Powered by Nova</a>
           <button class="storefront-menu-toggle" type="button" aria-label="Open store menu" aria-expanded="false" aria-controls="storefrontMenu">
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -43,10 +51,26 @@
     <main id="storefrontMain" tabindex="-1"></main>
     <div class="storefront-toast" id="storefrontToast" role="status" aria-live="polite" aria-atomic="true"></div>
     <footer class="storefront-footer">
-      <div class="storefront-container storefront-footer-inner">
-        <div class="storefront-footer-brand"><strong id="storefrontFooterName">Nova Store</strong><p>Thoughtfully selected products, delivered with care.</p></div>
-        <nav aria-label="Browse the store"><strong>Browse</strong><a href="#shop">Shop</a><a href="#cart">Cart</a></nav>
-        <nav aria-label="Nova links"><strong>About Nova</strong><a href="index.html">Powered by Nova</a><a href="contact.html">Contact</a></nav>
+      <div class="storefront-container storefront-footer-main">
+        <div class="storefront-footer-brand">
+          <strong id="storefrontFooterName">Nova Store</strong>
+          <p>Thoughtfully selected products, delivered with care.</p>
+        </div>
+        <nav aria-label="Shop">
+          <strong>Shop</strong>
+          <a href="#shop">Shop</a>
+          <a href="#cart">Cart</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <nav aria-label="Help and information">
+          <strong>Help &amp; information</strong>
+          <a href="contact.html">Contact Nova</a>
+          <a href="index.html">About Nova</a>
+        </nav>
+      </div>
+      <div class="storefront-container storefront-footer-bottom">
+        <span>© <span id="storefrontCopyrightName">Nova Store</span></span>
+        <a class="storefront-powered-pill" href="index.html">Powered by Nova</a>
       </div>
     </footer>
   </body>

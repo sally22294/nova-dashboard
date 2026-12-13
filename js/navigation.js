@@ -92,10 +92,6 @@ export function initNavigation({ sidebar, menuToggle, scrim, onNotice, onNavigat
   scrim.addEventListener("click", closeMenu);
   window.addEventListener("hashchange", handleLocationChange);
   window.addEventListener("popstate", handleLocationChange);
-  document.querySelector(".brand").addEventListener("click", (event) => {
-    event.preventDefault();
-    navigateTo("Dashboard");
-  });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeMenu();
   });

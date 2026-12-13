@@ -134,6 +134,7 @@
 @keyframes contact-spin { to { transform: rotate(360deg); } }
 
 @media (max-width: 780px) {
+  .header-create { min-height: 40px; padding-inline: 14px; border-radius: 12px; font-size: 14px; }
   .public-hero-inner, .public-section { width: min(100% - 36px, 620px); }
   .public-section-grid { grid-template-columns: 1fr; }
   .contact-hero-inner { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: 18px; }

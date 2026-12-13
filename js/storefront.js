@@ -53,6 +53,7 @@ const cartKey = isDemo ? DEMO_CART_KEY : `nova-storefront-cart-v1:${storeId}`;
 document.title = `${storeName} · Nova Store`;
 document.querySelector("#storefrontBrandName").textContent = storeName;
 document.querySelector("#storefrontFooterName").textContent = storeName;
+document.querySelector("#storefrontCopyrightName").textContent = storeName;
 document.querySelector("#storefrontBrand").dataset.storeId = storeId;
 const storefrontBrandMark = document.querySelector("#storefrontBrandMark");
 
@@ -77,11 +78,10 @@ function initStorefrontMenu() {
     menu.classList.add("is-open");
     toggle.setAttribute("aria-expanded", "true");
     toggle.setAttribute("aria-label", "Close store menu");
-    menu.querySelector("a")?.focus({ preventScroll: true });
   });
 
   menu.addEventListener("click", (event) => {
-    if (event.target.closest("a")) closeMenu();
+    if (event.target.closest("a, [data-login-open]")) closeMenu();
   });
 
   document.addEventListener("click", (event) => {
@@ -727,6 +727,11 @@ function renderConfirmation(order, warnings = []) {
 
 function renderRoute() {
   const [route, ...routeParts] = (window.location.hash.replace(/^#/, "") || "home").split("/");
+  const activeHref = route === "home" ? "#home" : route === "shop" || route === "product" ? "#shop" : route === "cart" || route === "checkout" ? "#cart" : "";
+  document.querySelectorAll("#storefrontMenu a[href^='#']").forEach((link) => {
+    if (link.getAttribute("href") === activeHref) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
   if (route === "shop") renderShop(routeParts.length ? decodeURIComponent(routeParts.join("/")) : "All");
   else if (route === "cart") renderCart();
   else if (route === "checkout") renderCheckout();

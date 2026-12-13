@@ -58,11 +58,10 @@ if (siteMenuToggle && siteNav) {
     siteNav.classList.add("is-open");
     siteMenuToggle.setAttribute("aria-expanded", "true");
     siteMenuToggle.setAttribute("aria-label", "Close navigation");
-    siteNav.querySelector("a")?.focus({ preventScroll: true });
   });
 
   siteNav.addEventListener("click", (event) => {
-    if (event.target.closest("a")) closeSiteMenu();
+    if (event.target.closest("a, [data-login-open]")) closeSiteMenu();
   });
 
   document.addEventListener("click", (event) => {
