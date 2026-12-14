@@ -55,6 +55,7 @@ body.landing-page {
 .site-nav a:hover { color: var(--landing-indigo); }
 .site-nav a[aria-current="page"] { color: var(--landing-indigo); }
 .mobile-menu-create { display: none; }
+.site-nav .mobile-menu-create { display: none; }
 .site-menu-toggle { display: none; width: 42px; height: 42px; place-items: center; border: 1px solid var(--landing-line); border-radius: 11px; color: var(--landing-navy); background: var(--landing-white); cursor: pointer; }
 .site-menu-toggle svg { width: 21px; height: 21px; }
 .site-menu-toggle:focus-visible { outline: 3px solid var(--landing-sky); outline-offset: 3px; }
